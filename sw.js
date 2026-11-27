@@ -1,5 +1,5 @@
 // เพิ่มเลขเวอร์ชันนี้ทุกครั้งที่อัปโหลดไฟล์ใหม่ เพื่อให้ผู้ใช้ได้เวอร์ชันล่าสุด
-const VERSION = "v25";
+const VERSION = "v37";
 const CACHE = "vocab-" + VERSION;
 const FILES = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
