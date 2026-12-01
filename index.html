@@ -802,7 +802,7 @@
     </div>
     <div class="card guide-card c-review">
       <h3><span class="h-ico" aria-hidden="true">✅</span>ภารกิจวันนี้ ทำแค่ไหนถึงพอ</h3>
-      <p>บนหน้าแรกมีกล่องภารกิจวันนี้ 3 ข้อ ทำครบก็พอสำหรับวันนั้น ข้อ 1 ทบทวนคำที่ถึงรอบให้หมด ข้อ 2 เรียนบทเรียน 1 ตอน ตอนละประมาณ 10 คำ ข้อ 3 จะติ๊กให้เองเมื่อทำข้อ 1 และ 2 ครบ แต่ละข้อมีปุ่มพาไปทำได้ทันที</p>
+      <p>บนหน้าแรกมีภารกิจวันนี้ 2 ข้อ ข้อ 1 ทบทวนคำตามโควตา (เป้าคำใหม่ 5–10 คำ ทบทวนวันละ 20 คำ, เป้า 20 คำ ทบทวนวันละ 40 คำ) ข้อ 2 เรียนบทเรียนตามเป้า (ตอนละประมาณ 10 คำ) ทั้งสองข้อทำเกินได้ แต่ละข้อมีปุ่มพาไปทำได้ทันที</p>
       <p>ทบทวนทำทีละชุด ชุดละไม่เกิน 20 คำ ถ้าวันนั้นมีคำถึงรอบ 38 คำ ก็ทำ 2 ชุด ทำชุดแรกเสร็จจะมีปุ่มทบทวนชุดต่อไป ตอบถูกหนึ่งครั้ง คำนั้นขยับขึ้นหนึ่งรอบ เช่น จากรอบ 1 ใน 5 เป็นรอบ 2 ใน 5 แล้วจะกลับมาอีกตามระยะของรอบนั้น ตอบผิดถอยหนึ่งรอบ</p>
       <p>ถ้าตั้งเป้าคำใหม่ 20 คำ ข้อ 2 จะเป็น 2 ตอน ช่วงแรกคำทบทวนมีน้อย พอเรียนไปหลายเดือนจะมีมากขึ้น เรียนวันละ 10 คำ ราว 3 เดือนจะมีคำทบทวนประมาณ 40 คำต่อวัน ถ้ารู้สึกเยอะไป ลดเป้าคำใหม่ได้ วันไหนไม่ได้ทำ คำจะรออยู่ ไม่ต้องเริ่มใหม่</p>
       <p>อยากให้มีเตือนทุกวัน ไปที่ตั้งค่า แล้วเลือกเตือนทุกวันในปฏิทิน</p>
@@ -985,7 +985,7 @@
     <div class="card">
       <label for="scanInput" style="display:block;font-weight:700;margin-bottom:8px;">วางข้อความภาษาอังกฤษที่นี่</label>
       <textarea id="scanInput" aria-describedby="scanHelp"></textarea>
-      <p id="scanHelp" class="muted-p">วางข่าว บทความ หรือเนื้อเพลงภาษาอังกฤษจากที่ไหนก็ได้ แล้วกดหาคำ แอปจะบอกว่าคุณรู้คำในข้อความนี้กี่เปอร์เซ็นต์ และแสดงคำพร้อมคำแปล ติ๊กเฉพาะคำที่อยากเก็บ แล้วกดบันทึก คำที่ไม่ได้ติ๊กจะไม่ถูกเก็บ</p>
+      <p id="scanHelp" class="muted-p">วางข้อความภาษาอังกฤษ แล้วกดหาคำ แอปจะบอกว่ารู้คำกี่เปอร์เซ็นต์ แล้วให้ติ๊กคำที่อยากเก็บ</p>
       <div class="btn-row">
         <button class="btn" id="scanBtn">หาคำในข้อความนี้</button>
         <button class="btn ghost" id="scanClearBtn">ล้างข้อความ</button>
@@ -30644,8 +30644,8 @@ function renderCurrentScreen(){
     const chk = practiceMode()==="check";
     document.getElementById("practiceTitle").textContent = chk ? "เช็กคำที่จำได้แล้ว" : "ฝึกพิมพ์คำ";
     document.getElementById("practiceIntro").textContent = chk
-      ? "คำที่จำได้แล้วเมื่อหลายเดือนก่อน ลองพิมพ์อีกครั้งเพื่อเช็กว่ายังจำได้ ไม่บังคับ ทำเท่าไหร่ก็ได้ พิมพ์ถูก = ยังนับว่าจำได้แล้ว และจะเช็กอีกทีในอีก 180 ถึง 365 วัน ผิด 2 ครั้ง = กลับเข้ารอบทบทวน"
-      : "ดูคำแปลไทย แล้วพิมพ์คำภาษาอังกฤษให้ถูก คำที่ถามคือคำที่ไม่ได้เห็นมาอย่างน้อย 3 วัน คำที่เจอในบทเรียนบ่อยแล้วจะมาก่อน พิมพ์ถูก = จำได้แล้ว ผิด 2 ครั้งแอปจะเฉลยและนำคำนั้นเข้ารอบทบทวน บางครั้งจะมีคำที่จำได้แล้วเมื่อหลายเดือนก่อนมาให้เช็กด้วย";
+      ? "ลองพิมพ์คำที่จำได้แล้วเมื่อนานมาแล้ว ไม่บังคับ พิมพ์ถูก = ยังจำได้ ผิด 2 ครั้ง = กลับไปทบทวน"
+      : "ดูคำแปลไทย แล้วพิมพ์คำภาษาอังกฤษ พิมพ์ถูก = จำได้แล้ว ผิด 2 ครั้ง = กลับไปทบทวน";
     renderPracticeCard();
   }
   if(screen.id==="mastered") renderMasteredList(); else clearMasteredList();
@@ -30950,9 +30950,10 @@ function renderPracticeCard(){
     <div class="word-pos">${posLabel(w.pos)}</div>
     <div class="word-th" lang="th" id="practiceMeaning">${thHideAnswer(w)}</div>
     ${w.note ? `<div class="example">(${w.note})</div>` : ""}
+    <p class="q-hint" id="practiceHint">${typeHint(w.en)}</p>
   `;
   answerCard.classList.remove("hidden");
-  input.setAttribute("aria-describedby", document.getElementById("practiceKind") ? "practiceKind practiceMeaning" : "practiceMeaning");
+  input.setAttribute("aria-describedby", (document.getElementById("practiceKind") ? "practiceKind " : "") + "practiceMeaning practiceHint");
   input.value = "";
   input.disabled = false;
   feedback.textContent = "";
@@ -31026,7 +31027,7 @@ function advancePractice(){
       practiceCurrent = null; announce("เช็กครบแล้ว ไม่มีคำที่ถึงรอบเช็ก"); return;
     }
     const wait = practiceWaiting();
-    document.getElementById("practiceCard").innerHTML = '<p class="empty-state">'+(wait ? 'ตอนนี้ยังไม่มีคำที่ถึงเวลาฝึก มีคำที่เพิ่งเห็น '+wait.toLocaleString("en-US")+' คำ จะมาให้ฝึกพิมพ์เมื่อผ่านไป '+PRACTICE_GAP+' วันหลังเห็นครั้งล่าสุด เพื่อเช็กว่าจำได้จริง ไม่ใช่แค่ยังจำได้เพราะเพิ่งเห็น' : 'ยังไม่มีคำรอฝึก ลองไปเรียนบทเรียนหรือหาคำใหม่ก่อนนะครับ')+'</p>';
+    document.getElementById("practiceCard").innerHTML = '<p class="empty-state">'+(wait ? 'ยังไม่มีคำให้ฝึก คำที่เพิ่งเห็น '+wait.toLocaleString("en-US")+' คำ จะมาให้ฝึกหลังผ่านไป '+PRACTICE_GAP+' วัน' : 'ยังไม่มีคำรอฝึก ลองไปเรียนบทเรียนหรือหาคำใหม่ก่อนนะครับ')+'</p>';
     document.getElementById("practiceAnswerCard").classList.add("hidden");
     practiceCurrent = null;
     announce(wait ? "ยังไม่มีคำที่ถึงเวลาฝึก คำที่เพิ่งเห็นจะมาเมื่อผ่านไป "+PRACTICE_GAP+" วัน" : "ยังไม่มีคำรอฝึกตอนนี้");
@@ -31308,6 +31309,11 @@ function renderSentenceWords(){
 
 /* ===================== SCAN ===================== */
 function esc0(x){ return String(x).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+// ตัวช่วยตอนพิมพ์คำ: บอกตัวอักษรแรกและจำนวนตัวอักษรเสมอ (คำที่มีหลายคำบอกจำนวนคำด้วย)
+function typeHint(en){
+  const w=String(en).trim(), n=w.replace(/[^A-Za-z]/g,"").length, parts=w.split(/\s+/).length;
+  return `ตัวช่วย: ขึ้นต้นด้วยตัว <span lang="en">${esc0(w.charAt(0))}</span> ยาว ${n} ตัวอักษร${parts>1?` (${parts} คำ)`:""}`;
+}
 document.getElementById("scanBtn").addEventListener("click", ()=>{
   const text = document.getElementById("scanInput").value;
   if(!text.trim()){ announce("กรุณาวางข้อความก่อนหาคำ"); return; }
@@ -31341,7 +31347,7 @@ document.getElementById("scanBtn").addEventListener("click", ()=>{
         <li>เก็บไว้แล้วหรือน่าจะรู้ ${Math.round((cv.knownPct-cv.masteredPct)*10)/10}% (${cv.counts.learning.toLocaleString("en-US")} คำ)</li>
         <li>ยังไม่เคยเก็บ ${Math.round((100-cv.knownPct)*10)/10}% (${cv.counts.fresh.toLocaleString("en-US")} คำ, ไม่ซ้ำกัน ${cv.freshUnique} คำ)</li>
       </ul>
-      <p class="muted-p" style="margin:8px 0 0;">นับทุกคำในข้อความรวมคำซ้ำ ${cv.inApp.toLocaleString("en-US")} คำ เกณฑ์จากงานวิจัย: รู้ 98% อ่านเองได้สบาย, 95% พออ่านได้${avg!==null?` · ${log.length} ข้อความก่อนหน้าที่หาคำ เฉลี่ยรู้คำ ${avg}%`:""}</p>
+      ${avg!==null?`<p class="muted-p" style="margin:8px 0 0;">ข้อความก่อนหน้า ${log.length} ข้อความ เฉลี่ยรู้คำ ${avg}%</p>`:""}
       ${cv.outWords.length?`<button type="button" class="btn ghost small" id="scanOutBtn" aria-expanded="false" aria-controls="scanOutList">คำที่ไม่มีในแอป ${cv.outWords.length} คำ (ไม่นับในเปอร์เซ็นต์)</button>
       <p id="scanOutList" class="muted-p" hidden>ส่วนใหญ่เป็นชื่อคน ชื่อสถานที่ ตัวย่อ หรือคำเฉพาะทาง: <span lang="en">${cv.outWords.slice(0,40).map(esc0).join(", ")}</span>${cv.outWords.length>40?" และอื่นๆ":""}</p>`:""}
     </div>`;
@@ -31363,10 +31369,10 @@ document.getElementById("scanBtn").addEventListener("click", ()=>{
   };
   const freshP = pickable.filter(x=> !isTier1(x.item.id)), knownP = pickable.filter(x=> isTier1(x.item.id));
   let i=0;
-  list.insertAdjacentHTML("beforeend", `<p class="muted-p">ติ๊กคำที่ต้องการ แล้วกดบันทึก คำที่ไม่ได้ติ๊กจะไม่ถูกเก็บ</p>
+  list.insertAdjacentHTML("beforeend", `
     <div class="btn-row"><button type="button" class="btn ghost small" id="scanPickNew">เลือกคำใหม่ทั้งหมด</button><button type="button" class="btn ghost small" id="scanPickAll">เลือกทั้งหมด</button><button type="button" class="btn ghost small" id="scanPickNone">ไม่เลือกเลย</button></div>`);
-  if(freshP.length) list.insertAdjacentHTML("beforeend", `<h3 class="scan-group-h">คำใหม่ ${freshP.length} คำ</h3><p class="muted-p">ติ๊กคำที่อยากเก็บไว้เรียน คำที่ติ๊กจะเข้าคลังและเริ่มทบทวนรอบ 1/5</p>` + freshP.map(x=>row(x,i++)).join(""));
-  if(knownP.length) list.insertAdjacentHTML("beforeend", `<h3 class="scan-group-h">เก็บไว้แล้ว ${knownP.length} คำ</h3><p class="muted-p">ติ๊กคำที่อ่านแล้วเข้าใจ จะขยับรอบทบทวนขึ้นหนึ่งรอบ (ถ้าถึงรอบแล้ว) เพราะการเจอคำในข้อความจริงช่วยให้จำได้</p>` + knownP.map(x=>row(x,i++)).join(""));
+  if(freshP.length) list.insertAdjacentHTML("beforeend", `<h3 class="scan-group-h">คำใหม่ ${freshP.length} คำ</h3><p class="muted-p">ติ๊กคำที่อยากเก็บไว้เรียน</p>` + freshP.map(x=>row(x,i++)).join(""));
+  if(knownP.length) list.insertAdjacentHTML("beforeend", `<h3 class="scan-group-h">เก็บไว้แล้ว ${knownP.length} คำ</h3><p class="muted-p">ติ๊กคำที่อ่านแล้วเข้าใจ จะนับเป็นการทบทวน</p>` + knownP.map(x=>row(x,i++)).join(""));
   if(mastered.length) list.insertAdjacentHTML("beforeend", `<h3 class="scan-group-h">จำได้แล้ว ${mastered.length} คำ</h3><p class="muted-p" lang="en">${mastered.map(x=>x.item.en).join(", ")}</p>`);
   list.insertAdjacentHTML("beforeend", `<div class="btn-col"><button type="button" class="btn" id="scanSave">บันทึกคำที่เลือก</button></div><p id="scanSaved" tabindex="-1" class="today-status"></p>`);
   const boxes = ()=> [...list.querySelectorAll('input[type=checkbox]')];
@@ -32123,6 +32129,10 @@ renderCurrentScreen();
      ข้อ 2 เรียนบทเรียนตอนถัดไป จำนวนตอนตามเป้าคำใหม่ (10 คำ = 1 ตอน, 20 = 2, 30 = 3) หรือเก็บคำใหม่ครบเป้าทางอื่นก็นับ
      ข้อ 3 ครบสองข้อแรก = ภารกิจวันนี้ครบ ไม่มีข้อความกดดัน ข้ามวันได้ คำที่ค้างรออยู่ */
   const REVIEW_SET = 20;
+  // โควตาทบทวนต่อวันของภารกิจ = 2 เท่าของเป้าคำใหม่ ปัดเป็นชุด (5–10 คำ → 1 ชุด 20 คำ, 20 → 2 ชุด, 30 → 3 ชุด)
+  // คำที่เกินโควตายังรออยู่ ทำเกินได้ ไม่บังคับ
+  function reviewQuota(){ return Math.max(REVIEW_SET, Math.ceil(goal()*2/REVIEW_SET)*REVIEW_SET); }
+  window.__reviewQuota = reviewQuota;
   function missionReport(){
     const d=today(), t=todayStr(), g=goal();
     const dueLeft=reviewDue(null).length, revDone=d.rev.length;
@@ -32132,7 +32142,8 @@ renderCurrentScreen();
     Object.keys(S.levels).forEach(L=>{ const st=S.levels[L]; if(!st) return;
       Object.values(st.ch||{}).forEach(c=>{ if(c && c.done && c.date===t) chToday++; });
       if(st.passed===t && !st.placed) testToday=true; });
-    const rev = {done: dueLeft===0, dueLeft, revDone, sets};
+    const quota=reviewQuota();
+    const rev = {done: dueLeft===0 || revDone>=quota, dueLeft, revDone, sets, quota, backlog: dueLeft>quota*5};
     const learn = {done: chToday>=need || d.newW>=g || testToday, need, chToday, newW:d.newW, g};
     return {rev, learn, all: rev.done && learn.done, d, acc: d.qn ? Math.round(d.qok*100/d.qn) : null};
   }
@@ -32144,40 +32155,44 @@ renderCurrentScreen();
     const sn = streakNow(), tn = dayNum(todayStr());
     const dots = [6,5,4,3,2,1,0].map(g=>{ const k=Object.keys(S.daily||{}).find(x=>tn-dayNum(x)===g); const d=k&&S.daily[k]; const on=d && ((d.qn||0)+(d.newW||0))>0; return `<i class="${on?'on':''}${g===0?' today':''}"></i>`; }).join("");
     const nDays = [0,1,2,3,4,5,6].filter(g=>{ const k=Object.keys(S.daily||{}).find(x=>tn-dayNum(x)===g); const d=k&&S.daily[k]; return d && ((d.qn||0)+(d.newW||0))>0; }).length;
-    // ข้อ 1 ทบทวน
+    // ข้อ 1 ทบทวน (ตามโควตาต่อวัน ทำเกินได้)
     let t1, b1="";
-    if(rv.done) t1 = rv.revDone ? `ทบทวนครบแล้ว วันนี้ทบทวนไป ${rv.revDone} คำ` : "วันนี้ไม่มีคำถึงรอบทบทวน ข้อนี้ผ่านเลย";
-    else {
-      t1 = `ทบทวนคำที่ถึงรอบ ${rv.dueLeft} คำ` + (rv.sets>1 ? ` แบ่งทำ ${rv.sets} ชุด ชุดละไม่เกิน ${REVIEW_SET} คำ` : " ชุดเดียวจบ")
-         + (rv.revDone ? ` (วันนี้ทบทวนไปแล้ว ${rv.revDone} คำ)` : "");
-      b1 = `<button type="button" class="btn small" id="mReview">${rv.sets>1?`เริ่มทบทวนชุดที่ ${Math.floor(rv.revDone/REVIEW_SET)+1}`:"เริ่มทบทวน"}</button>`;
+    const nextSet = Math.min(rv.dueLeft, REVIEW_SET);
+    if(rv.done){
+      t1 = !rv.revDone ? "ทบทวนคำ: เสร็จแล้ว วันนี้ไม่มีคำต้องทบทวน"
+         : `ทบทวนคำ: เสร็จแล้ว ${rv.revDone} คำ` + (rv.dueLeft ? ` · ยังมีคำรออีก ${rv.dueLeft} คำ` : "");
+      if(rv.dueLeft) b1 = `<button type="button" class="btn small secondary" id="mReview">ทบทวนต่อ ${nextSet} คำ (ทำเกินได้)</button>`;
+    } else {
+      const target = Math.min(rv.quota, rv.revDone + rv.dueLeft);
+      t1 = `ทบทวนคำ: ${rv.revDone}/${target} คำ`;
+      b1 = `<button type="button" class="btn small" id="mReview">เริ่มทบทวน ${nextSet} คำ</button>`;
     }
-    // ข้อ 2 เรียนตอนถัดไป
+    // ข้อ 2 เรียนบทเรียน (ทำเกินเป้าได้)
     const r=resumeTarget(), st=STORIES[r.level];
-    const where = r.ch>=0 ? `เลเวล ${r.level} ตอนที่ ${r.ch+1} เรื่อง${st.chapters[r.ch].title}` : (st ? `เลเวล ${r.level} สอบเลื่อนเลเวล` : `เลเวล ${r.level}`);
-    let t2, b2="";
-    if(ln.done) t2 = ln.chToday ? `เรียนบทเรียนแล้ว ${ln.chToday} ตอน` + (ln.newW?` ได้คำใหม่ ${ln.newW} คำ`:"") : `เก็บคำใหม่ครบเป้าแล้ว ${ln.newW} คำ`;
-    else {
-      t2 = (ln.need>1 ? `เรียนบทเรียน ${ln.need} ตอน ตามเป้าคำใหม่ ${ln.g} คำ` + (ln.chToday?` ทำแล้ว ${ln.chToday} ตอน`:"") + ` ตอนต่อไปคือ ${where}` : `เรียนบทเรียน 1 ตอน คือ ${where}`);
-      b2 = `<button type="button" class="btn small${rv.done?'':' secondary'}" id="mLearn">${r.ch>=0?"เรียนตอนที่ "+(r.ch+1):"ไปที่เลเวลนี้"}</button>`;
-    }
+    const where = r.ch>=0 ? `เลเวล ${r.level} ตอนที่ ${r.ch+1}` : (st ? `เลเวล ${r.level} สอบเลื่อนเลเวล` : `เลเวล ${r.level}`);
+    let t2;
+    if(ln.done){
+      const over = ln.chToday - ln.need;
+      t2 = `เรียนบทเรียน: เสร็จแล้ว ${ln.chToday}/${ln.need} ตอน` + (over>0 ? ` (เกินเป้า ${over} ตอน)` : "") + (ln.newW ? ` · คำใหม่ ${ln.newW} คำ` : "");
+    } else t2 = `เรียนบทเรียน: ${ln.chToday}/${ln.need} ตอน · ต่อไป ${where}`;
+    const b2 = `<button type="button" class="btn small${rv.done&&!ln.done?'':' secondary'}" id="mLearn">${ln.done?"เรียนต่อ (ทำเกินได้)":(r.ch>=0?"เรียนตอนที่ "+(r.ch+1):"ไปที่เลเวลนี้")}</button>`;
     const item = (n, done, text, btn)=>`<div class="mission${done?' done':''}"><span class="m-ico" aria-hidden="true">${done?'✓':n}</span>
       <div class="m-body"><p class="m-text"><span class="sr-only">ข้อ ${n} ${done?'เสร็จแล้ว ':''}</span>${esc(text)}</p>${btn}</div></div>`;
-    const t3 = m.all ? "ครบแล้ว วันนี้พอแค่นี้ได้เลย อยากทำต่อก็ได้ ไม่บังคับ" : "ทำสองข้อบนครบ ภารกิจวันนี้ก็ครบ";
-    box.innerHTML = `<h2 id="todayHead">${m.all?"ภารกิจวันนี้ครบแล้ว":"ภารกิจวันนี้"}</h2>
+    box.innerHTML = `<h2 id="todayHead">${m.all?"ภารกิจวันนี้ครบแล้ว 🎉":"ภารกิจวันนี้ 2 ข้อ"}</h2>
       <div class="streak-row${sn>0?' on':''}"><span class="streak-flame" aria-hidden="true">${sn>0?'🔥':'🌱'}</span>
         <span aria-hidden="true">${sn>0?`<span class="streak-num">${sn}</span> วันติด`:'เริ่มนับวันแรกวันนี้'}</span>
         <span class="sr-only">${sn>0?`เรียนต่อเนื่อง ${sn} วัน`:'ยังไม่ได้เริ่มนับวันเรียนต่อเนื่อง'} 7 วันล่าสุดเข้าเรียน ${nDays} วัน</span>
         <span class="streak-dots" aria-hidden="true">${dots}</span></div>
-      <div class="mission-list">${item(1, rv.done, t1, b1)}${item(2, ln.done, t2, b2)}
-        <div class="mission m-final${m.all?' done':''}"><span class="m-ico" aria-hidden="true">${m.all?'🎉':'3'}</span><div class="m-body"><p class="m-text"><span class="sr-only">ข้อ 3 </span>${esc(t3)}</p></div></div></div>
-      ${m.all?"":'<p class="m-note">ไม่ต้องรีบ ข้ามวันได้ คำที่ยังไม่ได้ทบทวนจะรออยู่ ไม่หายไปไหน</p>'}
+      <div class="mission-list">${item(1, rv.done, t1, b1)}${item(2, ln.done, t2, b2)}</div>
+      ${rv.backlog && goal()>5 ? `<p class="m-note">คำรอทบทวนสะสม ${rv.dueLeft} คำ ลดคำใหม่เหลือวันละ 5 คำสักพักไหม</p><button type="button" class="btn ghost small" id="mLowGoal">ลดคำใหม่เหลือวันละ 5 คำ</button>` : ""}
+      ${m.all?'<p class="m-note">ครบแล้ว อยากทำต่อก็ได้ ไม่บังคับ</p>':'<p class="m-note">ข้ามวันได้ คำที่ค้างจะรออยู่</p>'}
       ${m.acc!==null?`<p class="m-note">วันนี้ตอบถูก ${m.acc} เปอร์เซ็นต์ คือ ${m.d.qok} จาก ${m.d.qn} ข้อ</p>`:""}
       <button type="button" class="btn ghost small" id="weekBtn" aria-expanded="${!!window.__weekOpen}" aria-controls="weekBox">${window.__weekOpen?"ซ่อนสรุป 7 วัน":"ดูสรุป 7 วัน"}</button>
       <div id="weekBox" ${window.__weekOpen?"":"hidden"}>${window.__weekOpen?weekReport():""}</div>`;
     el("weekBtn").onclick=()=>{ window.__weekOpen=!window.__weekOpen; renderToday(); el("weekBtn").focus(); };
     if(el("mReview")) el("mReview").onclick=()=>{ navStack=[{id:"home",params:{}},{id:"reviewHub",params:{}}]; renderCurrentScreen(); startReview(); };
     if(el("mLearn")) el("mLearn").onclick=goResume;
+    if(el("mLowGoal")) el("mLowGoal").onclick=()=>{ S.goal=5; saveStory(); if(typeof renderGoalBtn==="function") renderGoalBtn(); renderToday(); announce("ลดคำใหม่เหลือวันละ 5 คำแล้ว เปลี่ยนกลับได้ที่ปุ่มเป้าหมาย"); const h=el("todayHead"); if(h){ h.setAttribute("tabindex","-1"); h.focus(); } };
   }
   window.__renderToday = renderToday;
   /* สรุปรายสัปดาห์: 7 วันล่าสุด เทียบกับ 7 วันก่อนหน้า (จาก S.daily และเวลาที่คำถูกนับว่าจำได้) */
@@ -32209,7 +32224,7 @@ renderCurrentScreen();
   function renderGoalBtn(){
     const sub=el("goalSub"); if(!sub) return;
     const w=weekAcc();
-    sub.textContent = `เก็บคำใหม่วันละ ${goal()} คำ ประมาณ ${Math.max(1,Math.round(goal()/10))} ตอนของบทเรียน${w?` ช่วง 7 วันตอบถูก ${w.p}%`:""} แตะเพื่อเปลี่ยน`;
+    sub.textContent = `คำใหม่วันละ ${goal()} คำ · ทบทวนวันละ ${reviewQuota()} คำ แตะเพื่อเปลี่ยน`;
   }
   if(el("goalBtn")) el("goalBtn").addEventListener("click", ()=>{
     S.goal = GOALS[(GOALS.indexOf(goal())+1)%GOALS.length]; saveStory(); renderGoalBtn(); renderToday();
@@ -32262,6 +32277,26 @@ renderCurrentScreen();
     setTimeout(maybeGoalPopup, 600);
     return res;
   }
+
+  /* ---------- หน้าต่างยืนยันก่อนนับคำว่า "รู้แล้ว" (กันกดผิด) ---------- */
+  function confirmKnown(w, onYes){
+    const back=document.activeElement;
+    const wrap=document.createElement("div"); wrap.className="dlg-backdrop"; wrap.id="knownDialog";
+    wrap.innerHTML=`<div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="kdHead" aria-describedby="kdBody">
+      <h2 id="kdHead" tabindex="-1">รู้คำ <span lang="en">${esc(w.en)}</span> แล้วใช่ไหม</h2>
+      <p id="kdBody">ถ้ายืนยัน คำนี้จะนับเป็นคำที่จำได้แล้ว และจะไม่กลับมาให้ทบทวนอีก</p>
+      <div class="btn-col"><button class="btn" data-act="yes">ยืนยัน รู้แล้ว</button><button class="btn ghost" data-act="no">ยกเลิก</button></div></div>`;
+    document.body.appendChild(wrap);
+    const close=()=>{ wrap.remove(); document.removeEventListener("keydown", onKey, true); };
+    const onKey=e=>{ if(e.key==="Escape"){ e.preventDefault(); close(); if(back&&back.focus) back.focus(); }
+      if(e.key==="Tab"){ const f=[...wrap.querySelectorAll("button")]; const i=f.indexOf(document.activeElement);
+        if(e.shiftKey && i<=0){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey && i===f.length-1){ e.preventDefault(); f[0].focus(); } } };
+    document.addEventListener("keydown", onKey, true);
+    wrap.querySelector('[data-act="yes"]').onclick=()=>{ close(); onYes(); };
+    wrap.querySelector('[data-act="no"]').onclick=()=>{ close(); if(back&&back.focus) back.focus(); };
+    setTimeout(()=>{ const h=document.getElementById("kdHead"); if(h) h.focus(); }, 30);
+  }
+  window.__confirmKnown = confirmKnown;
 
   /* ---------- หน้าต่างแจ้งเมื่อครบเป้าวันนี้ (วันละครั้ง ปิดได้) ---------- */
   function maybeGoalPopup(){
@@ -32767,12 +32802,13 @@ renderCurrentScreen();
     newSession("review", null, null, items, "ทบทวนวันนี้");
   }
   function cleanAns(s){ return String(s).trim().toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").replace(/[.!?]$/,""); }
+  window.__typeHint = typeHint;
   function promptHTML(q){
     if(q.kind==="comp") return `<p class="q-instr">ประโยคนี้แปลว่าอะไร</p><div class="line-with-speak"><p class="q-sentence" lang="en">${esc(q.q)}</p>${speakBtn(q.q)}</div>`;
     if(q.type==="mcTh") return `<p class="q-instr">คำนี้แปลว่าอะไร</p><div class="line-with-speak"><p class="q-prompt en" lang="en">${esc(q.item.en)}</p>${speakBtn(q.item.en)}</div><p class="q-sub">${q.item.read?"อ่านว่า "+esc(q.item.read)+" · ":""}${esc(posLabel(q.item.pos))}</p>`;
     if(q.type==="mcEn") return `<p class="q-instr">เลือกคำภาษาอังกฤษที่แปลว่า</p><p class="q-prompt th">${esc(thHideAnswer(q.item))}</p><p class="q-sub">${esc(posLabel(q.item.pos))}${q.item.note?" · "+esc(q.item.note):""}</p>`;
     if(q.type==="type"){
-      const hint = (q.level||1)<=31 ? `<p class="q-hint">ตัวช่วย: ขึ้นต้นด้วยตัว <span lang="en">${esc(q.item.en.charAt(0))}</span> ยาว ${q.item.en.replace(/[^A-Za-z]/g,"").length} ตัวอักษร</p>` : "";
+      const hint = `<p class="q-hint">${typeHint(q.item.en)}</p>`;
       return `<p class="q-instr">พิมพ์คำภาษาอังกฤษที่แปลว่า</p><p class="q-prompt th">${esc(thHideAnswer(q.item))}</p><p class="q-sub">${esc(posLabel(q.item.pos))}</p>${hint}`;
     }
     // cloze
@@ -32786,7 +32822,7 @@ renderCurrentScreen();
     if(q.type==="mcTh") return `คำว่า <span lang="en">${tx(q.item.en)}</span> แปลว่าอะไร (${tx(posLabel(q.item.pos))})`;
     if(q.type==="mcEn") return `เลือกคำภาษาอังกฤษที่แปลว่า ${tx(thHideAnswer(q.item))} (${tx(posLabel(q.item.pos))})`;
     if(q.type==="type"){
-      const h=(q.level||1)<=31 ? ` ตัวช่วย: ขึ้นต้นด้วยตัว <span lang="en">${tx(q.item.en.charAt(0))}</span> ยาว ${q.item.en.replace(/[^A-Za-z]/g,"").length} ตัวอักษร` : "";
+      const h=" "+typeHint(q.item.en);
       return `พิมพ์คำภาษาอังกฤษที่แปลว่า ${tx(thHideAnswer(q.item))} (${tx(posLabel(q.item.pos))})${h}`;
     }
     return `เลือกคำที่เติมในช่องว่าง: <span lang="en">${tx(q.cloze.before)}</span> ช่องว่าง <span lang="en">${tx(q.cloze.after)}</span>${q.cloze.th?" แปลว่า "+tx(q.cloze.th):""}`;
@@ -32809,7 +32845,7 @@ renderCurrentScreen();
       ${answerUI}
       <div id="qFeedback" class="q-feedback" tabindex="-1" hidden></div>
       <div class="btn-col q-next-col"><button class="btn" id="qNext" hidden>ข้อต่อไป</button>${q.review&&q.kind==="word"?'<button class="btn ghost" id="qKnownAfter" type="button" hidden>รู้แล้ว ไม่ต้องถามคำนี้อีก</button>':''}</div>
-      ${q.review&&q.kind==="word"?'<div class="known-row" id="qKnownRow"><button class="btn ghost small" id="qKnown" type="button">รู้คำนี้อยู่แล้ว ข้ามไปเลย</button><span class="muted-p">ไม่ต้องตอบ คำนี้จะไม่กลับมาให้ทบทวนอีก</span></div>':''}`;
+      ${q.review&&q.kind==="word"?'<div class="known-row" id="qKnownRow"><button class="btn ghost small" id="qKnown" type="button">รู้คำนี้อยู่แล้ว ข้ามไปเลย</button></div>':''}`;
     if(q.type==="type"){
       const inp=el("qInput");
       el("qSubmit").onclick=()=>{ if(inp.value.trim()) answer(inp.value); else { announce("ยังไม่ได้พิมพ์คำตอบ"); inp.focus(); } };
@@ -32818,22 +32854,22 @@ renderCurrentScreen();
       body.querySelectorAll(".q-choice").forEach(b=>b.onclick=()=>answer(q.choices[+b.dataset.i]));
     }
     el("qNext").onclick=next;
-    if(el("qKnownAfter")) el("qKnownAfter").onclick=()=>{
+    if(el("qKnownAfter")) el("qKnownAfter").onclick=()=> confirmKnown(q.item, ()=>{
       // ตอบถูกแล้ว และบอกว่ารู้คำนี้ดีอยู่แล้ว: นับเป็นจำได้แล้ว เอาข้อที่เหลือของคำนี้ออก แล้วไปข้อต่อไป
-      const id=q.item.id; markMastered(id); Q.known=(Q.known||0)+1;
+      const id=q.item.id; markMastered(id); Q.known=(Q.known||0)+1; { const d=today(); if(d.rev.indexOf(id)===-1) d.rev.push(id); }
       Q.queue=Q.queue.filter((x,i)=> i<=Q.idx || !(x.item && x.item.id===id));
       saveStory(); updateReviewTile(); announce("รู้แล้ว คำ "+q.item.en+" ไม่ต้องทบทวนอีก"); next();
-    };
-    if(el("qKnown")) el("qKnown").onclick=()=>{
+    });
+    if(el("qKnown")) el("qKnown").onclick=()=> confirmKnown(q.item, ()=>{
       // ผู้ใช้บอกว่ารู้คำนี้แล้ว: นับเป็นจำได้แล้ว ออกจากรอบทบทวน และเอาข้อของคำนี้ออกจากชุดนี้
-      const id=q.item.id; markMastered(id); Q.known=(Q.known||0)+1;
+      const id=q.item.id; markMastered(id); Q.known=(Q.known||0)+1; { const d=today(); if(d.rev.indexOf(id)===-1) d.rev.push(id); }
       Q.queue=Q.queue.filter((x,i)=> i<Q.idx || !(x.item && x.item.id===id));
       Q.answered=false; saveStory(); updateReviewTile();
       announce("รู้แล้ว คำ "+q.item.en+" ออกจากรอบทบทวนแล้ว");
       if(Q.idx>=Q.queue.length) finish();
       renderQuiz(); window.scrollTo(0,0);
       const h = Q.finished ? el("rHead") : el("qHead"); if(h) h.focus({preventScroll:true});
-    };
+    });
   }
   function answer(val){
     if(Q.answered) return;
@@ -33005,7 +33041,10 @@ renderCurrentScreen();
       return;
     }
     const left = Q.mode==="review" ? reviewDue(null).length : 0;
-    const revMsg = Q.mode!=="review" ? "" : left ? `<p>ยังมีคำถึงรอบอีก ${left} คำ ทำชุดต่อไปได้เลย หรือพักก่อนแล้วค่อยมาทำก็ได้</p>` : `<p>ทบทวนคำที่ถึงรอบวันนี้ครบแล้ว ภารกิจข้อทบทวนเสร็จแล้ว</p>`;
+    const qDone = today().rev.length >= reviewQuota();
+    const revMsg = Q.mode!=="review" ? "" : !left ? `<p>ทบทวนคำที่ถึงรอบวันนี้ครบแล้ว ภารกิจข้อทบทวนเสร็จแล้ว</p>`
+      : qDone ? `<p>ครบโควตาทบทวนวันนี้แล้ว ยังมีคำรออีก ${left} คำ ทำต่อได้ ไม่บังคับ</p>`
+      : `<p>ยังมีคำถึงรอบอีก ${left} คำ ทำชุดต่อไปได้เลย หรือพักก่อนแล้วค่อยมาทำก็ได้</p>`;
     body.innerHTML=`<div class="card result-card"><h3 id="rHead" tabindex="-1" class="result-big">${Q.mode==="practice"?"ฝึกครบแล้ว":left?"ทบทวนชุดนี้เสร็จแล้ว":"ทบทวนครบแล้ว"}</h3>
       <p class="result-label">${Q.first.n?`ตอบถูกรอบแรก ${Q.first.ok} จาก ${Q.first.n} ข้อ`:"ไม่มีข้อที่ต้องตอบ"}</p>${Q.known?`<p>บอกว่ารู้แล้ว ${Q.known} คำ คำเหล่านี้ไม่ต้องทบทวนอีก</p>`:""}${revMsg}</div><div class="btn-col">
       ${Q.mode==="practice"?'<button class="btn" id="rRetry">สอบใหม่เลย</button><button class="btn ghost" id="rLevel">กลับหน้าเลเวล</button>':(left?`<button class="btn" id="rMoreRev">ทบทวนชุดต่อไป (${Math.min(left,REVIEW_SET)} คำ)</button><button class="btn ghost" id="rBack">พักก่อน กลับ</button>`:'<button class="btn" id="rBack">กลับ</button>')}</div>`;
@@ -33083,8 +33122,8 @@ renderCurrentScreen();
     const nLikely = ALL_ITEMS.filter(w=>isLikely(w.id)).length;
     const nCheck = mcheckPool().length;
     el("reviewHubBody").innerHTML = `
-      ${nCheck?`<div class="card"><p style="margin-top:0;">คำที่จำได้แล้วถึงเวลาเช็ก ${nCheck.toLocaleString("en-US")} คำ ลองพิมพ์อีกครั้งเพื่อให้ตัวเลขจำได้แล้วตรงกับความจริง (ไม่บังคับ)</p><div class="btn-col" style="margin:0;"><button class="btn secondary" id="hubCheck">เช็กคำที่จำได้แล้ว</button></div></div>`:""}
-      ${nLikely?`<div class="card"><p style="margin-top:0;">มีคำจากแบบทดสอบวัดระดับ ${nLikely.toLocaleString("en-US")} คำที่ยังไม่ได้คัด แอปเดาว่าคุณน่าจะรู้แล้ว แต่ยังไม่ได้นับว่าจำได้ ลองคัดทีละคำว่ารู้แล้วจริงไหม</p><div class="btn-col" style="margin:0;"><button class="btn secondary" data-nav="likely">คัดคำที่น่าจะรู้แล้ว</button></div></div>`:""}
+      ${nCheck?`<div class="card"><p style="margin-top:0;">คำที่จำได้แล้ว ถึงเวลาเช็ก ${nCheck.toLocaleString("en-US")} คำ (ไม่บังคับ)</p><div class="btn-col" style="margin:0;"><button class="btn secondary" id="hubCheck">เช็กคำที่จำได้แล้ว</button></div></div>`:""}
+      ${nLikely?`<div class="card"><p style="margin-top:0;">มีคำที่แอปเดาว่าคุณน่าจะรู้ ${nLikely.toLocaleString("en-US")} คำ ลองคัดว่ารู้จริงไหม</p><div class="btn-col" style="margin:0;"><button class="btn secondary" data-nav="likely">คัดคำที่น่าจะรู้แล้ว</button></div></div>`:""}
       <div class="card">
         <p style="margin-top:0;">วันนี้ถึงรอบ <b>${due}</b> คำ${due>REVIEW_SET?` แบ่งทำ ${Math.ceil(due/REVIEW_SET)} ชุด ชุดละไม่เกิน ${REVIEW_SET} คำ`:""}</p>
         <p class="muted-p" style="margin:0;">พรุ่งนี้ ${soon(1)} คำ · ภายใน 7 วัน ${soon(7)} คำ</p>
@@ -33098,12 +33137,12 @@ renderCurrentScreen();
         ${active.length>shown.length?`<div class="btn-col"><button class="btn ghost" id="hubMore">ดูเพิ่มอีก ${Math.min(30, active.length-shown.length)} คำ</button></div>`:""}`
       :'<p class="muted-p">ยังไม่มีคำ คำของแต่ละตอนจะเข้ามาเมื่อทำควิซท้ายตอนเสร็จ</p>'}`;
     if(el("hubStart")) el("hubStart").onclick = ()=> startReview();
-    el("reviewHubBody").querySelectorAll("button[data-known]").forEach((b,i)=> b.onclick=()=>{
-      const id=b.dataset.known, w=byId[id]; markMastered(id); saveStory(); updateReviewTile(); renderReviewHub();
+    el("reviewHubBody").querySelectorAll("button[data-known]").forEach((b,i)=> b.onclick=()=> confirmKnown(byId[b.dataset.known]||{en:""}, ()=>{
+      const id=b.dataset.known, w=byId[id]; markMastered(id); { const d=today(); if(d.rev.indexOf(id)===-1) d.rev.push(id); } saveStory(); updateReviewTile(); renderReviewHub();
       announce("รู้แล้ว คำ "+(w?w.en:"")+" ออกจากรอบทบทวนแล้ว");
       const btns=el("reviewHubBody").querySelectorAll("button[data-known]"); const nx=btns[Math.min(i,btns.length-1)];
       if(nx) nx.focus(); else { const h=el("reviewHubBody").querySelector("h3"); if(h){ h.setAttribute("tabindex","-1"); h.focus(); } }
-    });
+    }));
     if(el("hubCheck")) el("hubCheck").onclick = ()=>{ navigateTo("practice", {mode:"check"}); setTimeout(()=>{ const nb=document.getElementById("practiceNextBtn"); if(nb) nb.click(); },60); };
     if(el("hubMore")) el("hubMore").onclick = ()=>{
       const first = hubShow; hubShow += 30; renderReviewHub();
@@ -33571,7 +33610,7 @@ const PLACEMENT_POOL = {"1":[["girl",["thanks","bathroom","mother","uncle","mone
           <li>เจอบทความภาษาอังกฤษข้างนอก วางที่ "หาคำใหม่จากข้อความ" แล้วติ๊กคำที่เจอ นับเป็นการทบทวนได้ด้วย</li>
         </ol>
       </div>
-      ${likelyList().length?`<div class="card"><p style="margin:0;">คำที่น่าจะรู้แล้วมี ${likelyList().length.toLocaleString("en-US")} คำ แอปเดาว่าคุณน่าจะรู้แล้ว แต่ยังไม่นับว่าจำได้ คัดทีละคำได้ว่า "รู้แล้ว" หรือ "เก็บไว้ทบทวน" ตอนนี้หรือเมื่อไหร่ก็ได้ที่เมนูทบทวน</p></div>`:""}
+      ${likelyList().length?`<div class="card"><p style="margin:0;">มีคำที่แอปเดาว่าคุณน่าจะรู้ ${likelyList().length.toLocaleString("en-US")} คำ คัดตอนนี้หรือทีหลังที่เมนูทบทวนก็ได้</p></div>`:""}
       <div class="btn-col">
         <button class="btn" id="ptGo">เริ่มเรียนเลย</button>
         ${likelyList().length?'<button class="btn secondary" id="ptSort">คัดคำที่น่าจะรู้แล้ว</button>':''}
