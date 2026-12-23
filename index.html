@@ -715,6 +715,7 @@
     <div class="tile-grid">
       <button class="tile-btn c-bank" id="fontSizeBtn" type="button"></button>
       <button class="tile-btn c-scan" id="soundToggleBtn" type="button" aria-pressed="true"></button>
+      <button class="tile-btn c-scan" id="autoPlayBtn" type="button" aria-pressed="false"></button>
       <button class="tile-btn c-review" id="goalBtn" type="button"><span class="tile-ico" aria-hidden="true">🎯</span><span class="tile-text"><span class="tile-title">เป้าหมายรายวัน</span><span class="tile-sub" id="goalSub">คำใหม่ 10 คำต่อวัน</span></span></button>
       <button class="tile-btn c-bank" data-nav="reminder" type="button"><span class="tile-ico" aria-hidden="true">⏰</span><span class="tile-text"><span class="tile-title">เตือนทุกวันในปฏิทิน</span><span class="tile-sub">ให้ปฏิทินในเครื่องเตือนมาทำภารกิจวันนี้ ตามเวลาที่เลือก</span></span></button>
       <button class="tile-btn c-learn" data-nav="backup" type="button"><span class="tile-ico" aria-hidden="true">💾</span><span class="tile-text"><span class="tile-title">สำรองข้อมูล</span><span class="tile-sub">บันทึกความคืบหน้าเป็นไฟล์ ย้ายเครื่องได้</span></span></button>
@@ -4958,7 +4959,46 @@ if(typeof EXTRA_WORDS!=="undefined") EXTRA_WORDS.push(
   {"en": "numeric", "read": "นิวเมอริก", "pos": "adj.", "th": ["เป็นตัวเลข"], "cefr": "B2", "cat": "คำที่ใช้บ่อยในชีวิตประจำวัน", "ex": {"en": "Enter a numeric code.", "th": "ใส่รหัสที่เป็นตัวเลข"}},
   {"en": "ambient", "read": "แอมเบียนต์", "pos": "adj.", "th": ["รอบข้าง โดยรอบ"], "cefr": "B2", "cat": "คำที่ใช้บ่อยในชีวิตประจำวัน", "ex": {"en": "The ambient noise was low.", "th": "เสียงรอบข้างเบา"}},
   {"en": "islamic", "read": "อิสลามิก", "pos": "adj.", "th": ["เกี่ยวกับศาสนาอิสลาม"], "cefr": "B2", "cat": "คำที่ใช้บ่อยในชีวิตประจำวัน", "ex": {"en": "He studies Islamic art.", "th": "เขาเรียนศิลปะอิสลาม"}},
-  {"en": "ultra", "read": "อัลตร้า", "pos": "adj./prefix", "th": ["สุดๆ อย่างยิ่ง"], "cefr": "B2", "cat": "คำที่ใช้บ่อยในชีวิตประจำวัน", "ex": {"en": "This phone is ultra thin.", "th": "โทรศัพท์นี้บางสุดๆ"}}
+  {"en": "ultra", "read": "อัลตร้า", "pos": "adj./prefix", "th": ["สุดๆ อย่างยิ่ง"], "cefr": "B2", "cat": "คำที่ใช้บ่อยในชีวิตประจำวัน", "ex": {"en": "This phone is ultra thin.", "th": "โทรศัพท์นี้บางสุดๆ"}},
+  {"en": "jesus", "read": "จีซัส", "pos": "excl./n.", "th": ["พระเยซู", "ตายแล้ว! (คำอุทาน)"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "เป็นชื่อพระเยซู แต่คนมักใช้อุทานเวลาตกใจหรือหงุดหงิด คนที่เคร่งศาสนาบางคนไม่ชอบ", "ex": {"en": "Jesus, that was close!", "th": "ตายแล้ว เกือบไปแล้ว"}},
+  {"en": "christ", "read": "ไครสต์", "pos": "excl./n.", "th": ["พระคริสต์", "ให้ตายสิ (คำอุทาน)"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "ใช้อุทานเวลาหงุดหงิด คล้าย Jesus", "ex": {"en": "Christ, it's cold!", "th": "ให้ตายสิ หนาวจัง"}},
+  {"en": "jeez", "read": "จีซ", "pos": "excl.", "th": ["โอ๊ย ให้ตาย (อุทานแบบสุภาพกว่า Jesus)"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "ใช้แทน Jesus ให้ฟังเบาลง", "ex": {"en": "Jeez, calm down!", "th": "โอ๊ย ใจเย็นๆ"}},
+  {"en": "goddamn", "read": "กอดแดม", "pos": "adj./excl.", "th": ["บ้าเอ๊ย ไอ้...นี่ (คำสบถ)"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "แรงกว่า damn ใช้สบถหรือเน้นความหงุดหงิด", "ex": {"en": "Where's my goddamn phone?", "th": "โทรศัพท์บ้าๆ ของฉันอยู่ไหน"}},
+  {"en": "freaking", "read": "ฟรีกกิ้ง", "pos": "adj./adv.", "th": ["โคตร โครตๆ (ใช้แทน fucking ให้สุภาพขึ้น)"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "ใช้เน้นความรู้สึก แต่ไม่หยาบเท่า fucking", "ex": {"en": "It's freaking hot.", "th": "ร้อนโคตรๆ"}},
+  {"en": "fam", "read": "แฟม", "pos": "n.", "th": ["เพื่อนสนิท พวกพ้อง (สแลง ย่อจาก family)"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "สแลงวัยรุ่น ใช้เรียกเพื่อนสนิท", "ex": {"en": "What's up, fam?", "th": "ว่าไงแก๊ง"}},
+  {"en": "lit", "read": "ลิท", "pos": "adj.", "th": ["สุดยอด มันส์มาก (สแลง)"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "สแลงวัยรุ่น ใช้กับปาร์ตี้หรืองานที่สนุกมาก", "ex": {"en": "The party was lit!", "th": "ปาร์ตี้มันส์มาก"}},
+  {"en": "badass", "read": "แบดแอส", "pos": "adj./n.", "th": ["เท่ เก๋า แกร่ง (สแลง หยาบนิดๆ)"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "มีคำว่า ass เลยหยาบนิดหน่อย แต่ใช้ชมว่าเท่หรือเก่ง", "ex": {"en": "She's a total badass.", "th": "เธอเท่สุดๆ"}},
+  {"en": "dumbass", "read": "ดัมแอส", "pos": "n.", "th": ["ไอ้โง่ (คำด่า)"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "คำด่าว่าโง่ หยาบ", "ex": {"en": "Don't be a dumbass.", "th": "อย่าโง่นักเลย"}},
+  {"en": "wasted", "read": "เวสติด", "pos": "adj.", "th": ["เมาหนัก (สแลง)", "เสียเปล่า"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "ในภาษาพูดแปลว่าเมาหัวราน้ำ", "ex": {"en": "He got wasted last night.", "th": "เมื่อคืนเขาเมาหนัก"}},
+  {"en": "bruh", "read": "บรา", "pos": "excl./n.", "th": ["เพื่อน (สแลงจาก bro)", "จริงดิ เฮ้อ (ใช้ตอนเซ็งหรืออึ้ง)"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "สแลงออนไลน์ ใช้เรียกเพื่อนหรือแสดงความเซ็ง", "ex": {"en": "Bruh, seriously?", "th": "เฮ้อ จริงดิ"}},
+  {"en": "yikes", "read": "ไยค์ส", "pos": "excl.", "th": ["แย่แล้ว อุ๊ย (ตกใจ กลัว อาย)"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "ใช้ตอนเห็นอะไรน่ากลัวหรือน่าอาย", "ex": {"en": "Yikes, that looks bad.", "th": "อุ๊ย ดูไม่ดีเลย"}},
+  {"en": "meh", "read": "เมะ", "pos": "excl.", "th": ["ก็งั้นๆ ไม่ได้ว้าว"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "ใช้บอกว่าเฉยๆ ไม่ค่อยสนใจ", "ex": {"en": "The movie was meh.", "th": "หนังก็งั้นๆ"}},
+  {"en": "uh", "read": "อะ", "pos": "excl.", "th": ["เอ่อ (เสียงลังเล)"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "เสียงลังเลตอนคิดคำพูด", "ex": {"en": "Uh, I don't know.", "th": "เอ่อ ไม่รู้สิ"}},
+  {"en": "um", "read": "อืม", "pos": "excl.", "th": ["เอ่อ อืม (เสียงลังเล)"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "เสียงลังเลตอนคิดคำพูด", "ex": {"en": "Um, can I ask you something?", "th": "เอ่อ ขอถามอะไรหน่อยได้ไหม"}},
+  {"en": "huh", "read": "ฮะ", "pos": "excl.", "th": ["หา? ฮะ? (ไม่ได้ยินหรือแปลกใจ)"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "ใช้ตอนไม่ได้ยิน ไม่เข้าใจ หรือแปลกใจ", "ex": {"en": "Huh? What did you say?", "th": "หา พูดว่าอะไรนะ"}},
+  {"en": "damn it", "read": "แดม อิท", "pos": "phr.", "th": ["บ้าเอ๊ย ให้ตายสิ"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "สบถตอนหงุดหงิด หยาบนิดหน่อย", "ex": {"en": "Damn it, I missed the bus.", "th": "บ้าเอ๊ย ตกรถเมล์"}},
+  {"en": "shut up", "read": "ชัท อัพ", "pos": "phr.", "th": ["หุบปาก", "ไม่จริงน่า (ตอนตื่นเต้น)"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "ถ้าพูดใส่คนอื่นแบบจริงจังถือว่าไม่สุภาพ แต่เพื่อนใช้แปลว่าไม่จริงน่าได้", "ex": {"en": "Shut up! You won?", "th": "ไม่จริงน่า เธอชนะเหรอ"}},
+  {"en": "what the hell", "read": "วอท เดอะ เฮล", "pos": "phr.", "th": ["อะไรวะ อะไรกันเนี่ย"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "ใช้ตอนตกใจหรือหงุดหงิด หยาบน้อยกว่า what the fuck", "ex": {"en": "What the hell is going on?", "th": "เกิดอะไรขึ้นวะเนี่ย"}},
+  {"en": "what the fuck", "read": "วอท เดอะ ฟัก", "pos": "phr.", "th": ["อะไรวะ (หยาบมาก)"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "หยาบมาก ย่อในแชตว่า wtf", "ex": {"en": "What the fuck did you do?", "th": "มึงทำอะไรลงไปวะ"}},
+  {"en": "oh my god", "read": "โอ มาย กอด", "pos": "phr.", "th": ["พระเจ้า ตายแล้ว"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "ใช้ตอนตกใจ ตื่นเต้น ย่อในแชตว่า omg บางคนพูด oh my gosh ให้สุภาพขึ้น", "ex": {"en": "Oh my god, it's beautiful!", "th": "ตายแล้ว สวยมาก"}},
+  {"en": "oh god", "read": "โอ กอด", "pos": "phr.", "th": ["โอ้พระเจ้า ตายแล้ว"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "ใช้ตอนตกใจหรือกังวล", "ex": {"en": "Oh god, I forgot her birthday.", "th": "ตายแล้ว ลืมวันเกิดเธอ"}},
+  {"en": "thank god", "read": "แธงค์ กอด", "pos": "phr.", "th": ["โล่งอกไปที ขอบคุณพระเจ้า"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "ใช้ตอนโล่งใจ", "ex": {"en": "Thank god you're safe.", "th": "โล่งอกที่เธอปลอดภัย"}},
+  {"en": "god knows", "read": "กอด โนวส์", "pos": "phr.", "th": ["ใครจะไปรู้ พระเจ้าเท่านั้นที่รู้"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "ใช้บอกว่าไม่มีใครรู้", "ex": {"en": "God knows where he went.", "th": "ใครจะไปรู้ว่าเขาไปไหน"}},
+  {"en": "for god's sake", "read": "ฟอร์ กอดส์ เซค", "pos": "phr.", "th": ["เห็นแก่พระเจ้าเถอะ ให้ตายสิ"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "ใช้ตอนหงุดหงิดหรือขอร้องจริงจัง", "ex": {"en": "For god's sake, stop it!", "th": "ให้ตายสิ หยุดได้แล้ว"}},
+  {"en": "holy shit", "read": "โฮลี ชิต", "pos": "phr.", "th": ["ฉิบหาย เชี่ย (ตกใจมาก)"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "หยาบ ใช้ตอนตกใจมาก ทั้งดีและไม่ดี", "ex": {"en": "Holy shit, look at that!", "th": "เชี่ย ดูนั่นสิ"}},
+  {"en": "son of a bitch", "read": "ซัน ออฟ อะ บิตช์", "pos": "phr.", "th": ["ไอ้ลูกหมา ไอ้เลว (คำด่าแรง)"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "คำด่าแรง บางทีใช้สบถเฉยๆ ตอนหงุดหงิด", "ex": {"en": "That son of a bitch lied to me.", "th": "ไอ้เลวนั่นโกหกฉัน"}},
+  {"en": "piss off", "read": "พิส ออฟ", "pos": "phr.", "th": ["ไปให้พ้น", "ทำให้โมโห"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "หยาบ ไล่คนอื่นไปให้พ้น หรือทำให้ใครโกรธ", "ex": {"en": "Just piss off!", "th": "ไปให้พ้นเลย"}},
+  {"en": "fuck off", "read": "ฟัก ออฟ", "pos": "phr.", "th": ["ไปให้พ้น ไสหัวไป (หยาบมาก)"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "หยาบมาก ใช้ไล่คน", "ex": {"en": "Fuck off and leave me alone.", "th": "ไสหัวไป อย่ามายุ่ง"}},
+  {"en": "fuck you", "read": "ฟัก ยู", "pos": "phr.", "th": ["ไปตายซะ (ด่าหยาบมาก)"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "คำด่าหยาบมากใส่หน้าคนอื่น", "ex": {"en": "He shouted, \"Fuck you!\"", "th": "เขาตะโกนด่าว่า ไปตายซะ"}},
+  {"en": "screw you", "read": "สกรู ยู", "pos": "phr.", "th": ["ช่างแม่ง ไปตายซะ (หยาบน้อยกว่า fuck you)"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "หยาบ แต่เบากว่า fuck you", "ex": {"en": "Screw you, I'm leaving.", "th": "ช่างแม่ง ฉันไปล่ะ"}},
+  {"en": "go to hell", "read": "โก ทู เฮล", "pos": "phr.", "th": ["ไปตายซะ ลงนรกไป"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "คำด่าแรง", "ex": {"en": "Go to hell!", "th": "ไปตายซะ"}},
+  {"en": "pain in the ass", "read": "เพน อิน ดิ แอส", "pos": "phr.", "th": ["ตัวน่ารำคาญ เรื่องน่าปวดหัว"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "หยาบนิดหน่อย ใช้กับคนหรือเรื่องที่น่ารำคาญ", "ex": {"en": "This homework is a pain in the ass.", "th": "การบ้านนี่น่าปวดหัวชะมัด"}},
+  {"en": "kick ass", "read": "คิก แอส", "pos": "phr.", "th": ["เจ๋ง สุดยอด", "อัดให้น่วม"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "หยาบนิดหน่อย kick-ass แปลว่าเจ๋งมาก", "ex": {"en": "That band kicks ass.", "th": "วงนี้เจ๋งมาก"}},
+  {"en": "hell yeah", "read": "เฮล เย", "pos": "phr.", "th": ["แน่นอน ใช่เลย (ตื่นเต้น)"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "ใช้ตอบรับอย่างตื่นเต้น หยาบนิดหน่อย", "ex": {"en": "Hell yeah, let's go!", "th": "ใช่เลย ไปกัน"}},
+  {"en": "screw up", "read": "สกรู อัพ", "pos": "phr.", "th": ["ทำพัง ทำพลาด"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "ภาษาพูด ไม่หยาบมาก", "ex": {"en": "I screwed up the test.", "th": "ฉันทำข้อสอบพัง"}},
+  {"en": "hook up", "read": "ฮุก อัพ", "pos": "phr.", "th": ["มีอะไรกันแบบไม่ผูกมัด (สแลง)", "เชื่อมต่อ ต่อสาย"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "ในภาษาพูดมักหมายถึงมีเพศสัมพันธ์หรือจูบกันแบบชั่วคราว", "ex": {"en": "They hooked up at the party.", "th": "พวกเขามีอะไรกันที่ปาร์ตี้"}},
+  {"en": "make out", "read": "เมค เอาท์", "pos": "phr.", "th": ["จูบกันดูดดื่ม (สแลง)", "มองออก เข้าใจ"], "cefr": "B2", "cat": "คำสแลงและคำหยาบ", "note": "ภาษาพูดแปลว่าจูบกันนานๆ", "ex": {"en": "They were making out in the car.", "th": "พวกเขาจูบกันในรถ"}},
+  {"en": "hey there", "read": "เฮ แดร์", "pos": "phr.", "th": ["หวัดดี (ทักแบบเป็นกันเอง)"], "cefr": "B2", "cat": "คำพูดไม่เป็นทางการ", "note": "คำทักทายเป็นกันเอง", "ex": {"en": "Hey there, how are you?", "th": "หวัดดี สบายดีไหม"}}
 );
 const __mainKeys = new Set(ALL_ITEMS.map(w=>w.en.toLowerCase()+"|"+(w.pos||"")));
 const EXTRA_ITEMS = (typeof EXTRA_WORDS!=="undefined" ? EXTRA_WORDS : []).filter(w=>!__mainKeys.has(w.en.toLowerCase()+"|"+(w.pos||""))).map((w,i)=>Object.assign({}, w, {id:uniqueId("x_"+slugify(w.en)), level:999, rank:i, extra:true, phrase:false}));
@@ -5375,9 +5415,9 @@ function scanTextDetailed(text){
     // ตัดรูปย่อ: don't→do, can't→can, I've→I, they're→they, she'll→she
     let t = surface;
     const NEG = {"can't":"can","won't":"will","shan't":"shall","ain't":"be"};
-    if(NEG[t]) t = NEG[t];
+    if(idx[t]) {} else if(NEG[t]) t = NEG[t];
     else if(/n't$/.test(t)) t = t.slice(0,-3);
-    t = t.replace(/'(ve|re|ll|d|m)$/,"");
+    if(!idx[t]) t = t.replace(/'(ve|re|ll|d|m)$/,"");
     const lookup = tok=>{ if(idx[tok]) return idx[tok]; const h=lemmaCandidates(tok).find(x=> idx[x]); return h ? idx[h] : null; };
     const whole = lookup(t);
     if(whole){ note(whole, surface, m.index); continue; }
@@ -5404,7 +5444,7 @@ function scanCoverage(text){
     const surface = m[0].replace(/^'+|'+$/g,"");
     let t = surface.toLowerCase();
     if(t.length < 2 && t !== "a" && t !== "i") continue;
-    if(NEG[t]) t = NEG[t]; else if(/n't$/.test(t)) t = t.slice(0,-3);
+    if(idx[t]) {} else if(NEG[t]) t = NEG[t]; else if(/n't$/.test(t)) t = t.slice(0,-3);
     t = t.replace(/'(ve|re|ll|d|m|s)$/,"");
     let parts = [t];
     if(!lookup(t) && t.indexOf("-")!==-1) parts = t.split("-").filter(x=>x.length>1);
@@ -5604,6 +5644,19 @@ document.getElementById("soundToggleBtn").addEventListener("click", ()=>{
   if(soundOn()) playSfx("ok");
 });
 renderSoundToggle();
+/* 23 ธ.ค. 2026: เล่นเสียงเองเมื่อขึ้นข้อใหม่ ปิดไว้ก่อน เพราะ TalkBack อ่านหัวข้อพร้อมกันแล้วเสียงทับกัน */
+const AUTOPLAY_KEY="vocabAutoPlayV1";
+function autoPlayOn(){ try{ return localStorage.getItem(AUTOPLAY_KEY)==="1"; }catch(e){ return false; } }
+function renderAutoPlay(){
+  const b=document.getElementById("autoPlayBtn"); if(!b) return; const on=autoPlayOn();
+  b.setAttribute("aria-pressed", on?"true":"false");
+  b.innerHTML='<span class="tile-ico" aria-hidden="true">'+(on?"▶️":"⏸️")+'</span><span class="tile-text"><span class="tile-title">เล่นเสียงเองเมื่อขึ้นข้อใหม่ '+(on?"เปิดอยู่":"ปิดอยู่")+'</span><span class="tile-sub">'+(on?"แตะเพื่อปิด แนะนำให้ปิดถ้าใช้ TalkBack":"แตะเพื่อเปิด ถ้าใช้ TalkBack ปิดไว้ดีกว่า จะได้ไม่พูดทับกัน")+'</span></span>';
+}
+document.getElementById("autoPlayBtn").addEventListener("click", ()=>{
+  try{ if(autoPlayOn()) localStorage.removeItem(AUTOPLAY_KEY); else localStorage.setItem(AUTOPLAY_KEY,"1"); }catch(e){}
+  renderAutoPlay(); announce(autoPlayOn()?"เปิดเล่นเสียงเองแล้ว":"ปิดเล่นเสียงเองแล้ว");
+});
+renderAutoPlay();
 const FONT_KEY="vocabFontScaleV1", FONT_NAMES=["ปกติ","ใหญ่","ใหญ่มาก"];
 function fontLevel(){ try{ return Math.min(2, Math.max(0, +localStorage.getItem(FONT_KEY)||0)); }catch(e){ return 0; } }
 function applyFont(){
@@ -8326,7 +8379,7 @@ renderCurrentScreen();
         <p class="result-label">ตอบถูกรอบแรก ${firstAll} จาก ${nAll} ข้อ (${p}%)</p>
         ${st?`<p>เป้า ${esc(def.name)}: ${Q.trackKind==="c"?`วลีที่ใช้คู่กัน เรียนแล้ว ${st.colDone.toLocaleString()} จาก ${st.col.toLocaleString()} วลี`:`คำศัพท์ เรียนแล้ว ${st.wLearned.toLocaleString()} จาก ${st.wTotal.toLocaleString()} คำ`}${st.left?` เหลืออีก${durText(st.days)}`:" ครบทุกคำแล้ว"}</p>${trackBar(st)}`:""}
         <p>${wr.length?`คำที่ตอบผิดรอบแรก ${wr.map(w=>w.en).join(", ")} จะกลับมาให้ทบทวน`:"คำชุดนี้เข้ารอบทบทวนแล้ว จะกลับมาให้ทบทวนตามรอบ"}</p></div>
-        <div class="btn-col">${st&&(Q.trackKind==="c"?st.cLeft:st.wLeft)?'<button class="btn" id="rTrNext">เรียนชุดถัดไป</button>':''}<button class="btn secondary" id="rTrHub">กลับหน้าเป้าหมาย</button></div>`
+        <div class="btn-col">${goalNextHTML(true)}${st&&(Q.trackKind==="c"?st.cLeft:st.wLeft)?'<button class="btn" id="rTrNext">เรียนชุดถัดไป</button>':''}<button class="btn secondary" id="rTrHub">กลับหน้าเป้าหมาย</button></div>`
         + readingHTML(Q.trackWords||[], "ฝึกอ่านบทความที่มีคำชุดนี้");
       wireReading(body);
       if(el("rTrNext")) el("rTrNext").onclick=()=>{ navStack.pop(); renderCurrentScreen(); window.scrollTo(0,0); focusTitle(); };
@@ -8423,7 +8476,7 @@ renderCurrentScreen();
     t.textContent = `ตอนนี้อยู่ระดับ ${band} ผ่านแล้ว ${passedN} เลเวล`;
     const r=resumeTarget(), sub=el("homeContinueSub"), st=STORIES[r.level];
     if(sub) sub.textContent = r.ch>=0 ? `เลเวล ${r.level} ตอนที่ ${r.ch+1} เรื่อง${st.chapters[r.ch].title}` : (st ? `เลเวล ${r.level} พร้อมสอบเลื่อนเลเวลแล้ว` : `เลเวล ${r.level} เก็บคำของเลเวลนี้`);
-    const tsub=el("homeTrackSub"); if(tsub) tsub.textContent = (S.track && TRACKS[S.track.id]) ? `เป้าปัจจุบัน ${TRACKS[S.track.id].name} · เรียนแล้ว ${trackStats(S.track.id).pct}%` : "IELTS, TOEIC, Oxford 3000";
+    const tsub=el("homeTrackSub"); if(tsub) tsub.textContent = (S.track && TRACKS[S.track.id]) ? (()=>{ let ov=null; try{ const g=window.__goalSkills&&window.__goalSkills(); if(g) ov=g.overall; }catch(e){} return `เป้าปัจจุบัน ${TRACKS[S.track.id].name} · `+(ov!=null?`พร้อม ${ov}%`:`เรียนแล้ว ${trackStats(S.track.id).pct}%`); })() : "IELTS, TOEIC, Oxford 3000";
     if(S.track && TRACKS[S.track.id] && sub){ const ts=trackStats(S.track.id); sub.textContent=`เป้า ${TRACKS[S.track.id].name} เรียนแล้ว ${ts.pct}% ชุดที่ ${(S.track.sets||0)+1}`; }
     const cb=el("homeContinue"); if(cb && !cb.__wired){ cb.__wired=true; cb.onclick=goResume; }
     renderNudge(); renderToday(); renderGoalBtn();
@@ -8607,24 +8660,72 @@ renderCurrentScreen();
   }
   /* 22 ธ.ค. 2026: แผนเรียนตามเป้า สลับกิจกรรมตามหลักงานวิจัย (ทบทวนแบบเว้นระยะ ดึงความจำ สลับรูปแบบ เจอคำในบริบทจริง) */
   const TR_BANDS={ielts6:["6"],ielts65:["6","6.5"],ielts7:["6","6.5","7"],ielts8:["6","6.5","7","8"],toeic550:["550"],toeic785:["550","785"],toeic945:["550","785","945"]};
+  /* 23 ธ.ค. 2026: ความคืบหน้าแต่ละหมวดตามเป้า เฉพาะเนื้อหาของเป้าที่เลือก
+     ฝึกฟังและฝึกพูดไม่มีจำนวนตายตัว จึงใช้จำนวนรอบที่แนะนำ (รอบที่ทำได้ 7 จาก 10 ขึ้นไป) */
+  const GOAL_PRACTICE={ielts6:10,ielts65:15,ielts7:20,ielts8:25,toeic550:10,toeic785:15,toeic945:20};
+  function goalExam(id){ return /^ielts/.test(id)?"ielts":/^toeic/.test(id)?"toeic":null; }
+  function goalReadList(id){
+    const exam=goalExam(id); if(!exam) return [];
+    const bs=TR_BANDS[id]||[];
+    return (exam==="ielts"?IELTS_READ:TOEIC_READ).filter(r=>bs.indexOf(r.band)!==-1).sort((x,y)=>bs.indexOf(x.band)-bs.indexOf(y.band));
+  }
+  function goalSkills(t, st){
+    const id=t.id, exam=goalExam(id), P=GOAL_PRACTICE[id]||10, out=[], done=S.ieltsRead||{};
+    const pc=(a,b)=> b ? Math.min(100, Math.floor(a*100/b)) : 100;
+    out.push({k:"vocab", name:"คำศัพท์", pct:pc(st.wLearned,st.wTotal), detail:`เรียนแล้ว ${st.wLearned.toLocaleString()} จาก ${st.wTotal.toLocaleString()} คำ`, w: exam?0.3:(st.col?0.8:1), left:st.wLeft>0, label:`เรียนคำศัพท์ชุดถัดไป (${Math.min(TRACK_BATCH,st.wLeft)} คำ)`, go:()=>navigateTo("trackLearn",{kind:"w"})});
+    if(st.col) out.push({k:"col", name:"วลีที่ใช้คู่กัน", pct:pc(st.colDone,st.col), detail:`เรียนแล้ว ${st.colDone.toLocaleString()} จาก ${st.col.toLocaleString()} วลี`, w: exam?0.1:0.2, left:st.cLeft>0, label:"เรียนวลีที่ใช้คู่กัน ชุดถัดไป", go:()=>navigateTo("trackLearn",{kind:"c"})});
+    if(!exam) return out;
+    const list=goalReadList(id), rd=list.filter(r=>!r.dlg), ls=list.filter(r=>r.dlg);
+    const rdN=rd.filter(r=>done[r.id]).length, lsN=ls.filter(r=>done[r.id]).length;
+    const rNext=rd.find(r=>!done[r.id]), lNext=ls.find(r=>!done[r.id]);
+    const lg=Math.min((S.listen||{}).good||0, P);
+    const ws = exam==="ielts" ? 0.15 : 0.3;
+    out.push({k:"read", name:"การอ่าน", pct:pc(rdN,rd.length), detail:`บทอ่านระดับเป้า ${rdN} จาก ${rd.length} บท`, w:ws, left:!!rNext,
+      label: rNext ? "อ่าน: "+rNext.title : "บทอ่านทั้งหมด", go: rNext ? ()=>navigateTo("ieltsPassage",{id:rNext.id}) : ()=>navigateTo("ieltsList",{exam})});
+    out.push({k:"listen", name:"การฟัง", pct:pc(lsN+lg, ls.length+P), detail:`บทฟังระดับเป้า ${lsN} จาก ${ls.length} บท · ฝึกฟังประโยคผ่าน ${lg} จาก ${P} รอบ`, w:ws, left: !!lNext || lg<P,
+      label: lNext ? "ฟัง: "+lNext.title : "ฝึกฟังประโยค 10 ข้อ", go: lNext ? ()=>navigateTo("ieltsPassage",{id:lNext.id}) : ()=>navigateTo("listen",{})});
+    if(exam==="ielts"){
+      const G=S.gram||{}, wN=WRITING.filter(x=>G[x.id]!=null).length, wNext=WRITING.find(x=>G[x.id]==null);
+      const fT=Math.ceil(P/3), fg=Math.min(S.famGood||0, fT);
+      out.push({k:"write", name:"การเขียน", pct:pc(wN+fg, WRITING.length+fT), detail:`บทเรียน Writing ${wN} จาก ${WRITING.length} บท · ฝึกตระกูลคำผ่าน ${fg} จาก ${fT} รอบ`, w:ws, left: !!wNext || fg<fT,
+        label: wNext ? "Writing: "+wNext.title : "ฝึกตระกูลคำ 10 ข้อ", go: wNext ? ()=>navigateTo("grammar",{id:wNext.id, set:"w"}) : ()=>navigateTo("wordfam",{})});
+      const C=S.cue||{}, cN=CUES.filter(x=>C[x.id]).length, cNext=CUES.find(x=>!C[x.id]), sg=Math.min(S.speakGood||0, P);
+      out.push({k:"speak", name:"การพูด", pct:pc(cN+sg, CUES.length+P), detail:`Speaking Part 2 พูดแล้ว ${cN} จาก ${CUES.length} หัวข้อ · ฝึกพูดผ่าน ${sg} จาก ${P} รอบ`, w:ws, left: !!cNext || sg<P,
+        label: cNext ? "Speaking Part 2: "+cNext.topic : "ฝึกพูดประโยค 10 ข้อ", go: cNext ? ()=>navigateTo("cue",{id:cNext.id}) : ()=>navigateTo("speak",{})});
+    }
+    return out;
+  }
+  function goalOverall(sk){ const W=sk.reduce((a,x)=>a+x.w,0)||1; return Math.floor(sk.reduce((a,x)=>a+x.pct*x.w,0)/W); }
+  window.__goalSkills=()=>{ const t=S.track; if(!t||!TRACKS[t.id]) return null; const sk=goalSkills(t, trackStats(t.id)); return {overall:goalOverall(sk), skills:sk.map(x=>({k:x.k,pct:x.pct,detail:x.detail}))}; };
+  /* แผนเรียน: ทบทวนก่อน แล้วพาหมวดที่ตามหลังคำศัพท์เกิน 10% ให้ทัน (สลับรูปแบบตามหลักงานวิจัย) */
   function trackPlan(t, st){
-    const exam=/^ielts/.test(t.id)?"ielts":/^toeic/.test(t.id)?"toeic":null;
-    const list=exam?(exam==="ielts"?IELTS_READ:TOEIC_READ).filter(r=>(TR_BANDS[t.id]||[]).indexOf(r.band)!==-1):[];
-    const done=S.ieltsRead||{}, readN=list.filter(r=>done[r.id]).length, next=list.find(r=>!done[r.id]);
-    const due=reviewDue(null).length, sets=t.sets||0, csets=t.csets||0;
-    const parts=[`คำศัพท์ ${st.wLearned.toLocaleString()} จาก ${st.wTotal.toLocaleString()} คำ`];
-    if(st.col) parts.push(`วลีที่ใช้คู่กัน ${st.colDone} จาก ${st.col} วลี`);
-    if(exam){ parts.push(`บทอ่านและบทฟังระดับเป้า ${readN} จาก ${list.length} บท`); parts.push(exam==="ielts"?`IELTS Writing และ Speaking ทำแล้ว ${WRITING.filter(x=>(S.gram||{})[x.id]!=null).length} จาก ${WRITING.length} บท · Speaking Part 2 พูดแล้ว ${CUES.filter(x=>(S.cue||{})[x.id]).length} จาก ${CUES.length} การ์ด และฝึกพูดฟังในเมนูฝึกฟัง พูด และอ่าน`:"ฝึกฟังประโยคในเมนูฝึกฟัง พูด และอ่าน ช่วยส่วน Listening"); }
-    if(due>=10) return {label:`ทบทวนคำที่ถึงรอบ ${Math.min(due,20)} คำ`, why:`มีคำถึงรอบทบทวน ${due} คำ ทบทวนก่อนจะจำได้นานกว่าเรียนคำใหม่อย่างเดียว`, parts, go:()=>{ navStack=[{id:"home",params:{}},{id:"reviewHub",params:{}}]; renderCurrentScreen(); startReview(); }};
-    if(next && Math.floor(sets/3)>readN) return {label:(next.dlg?"ฟัง: ":"อ่าน: ")+next.title, why:`เรียนคำมา ${sets} ชุดแล้ว ลอง${next.dlg?"ฟัง":"อ่าน"}บทระดับเป้า จะได้เจอคำที่เรียนในเรื่องจริง`, parts, go:()=>navigateTo("ieltsPassage",{id:next.id})};
-    const wNext = exam==="ielts" ? WRITING.find(x=>(S.gram||{})[x.id]==null) : null, wDone = exam==="ielts" ? WRITING.filter(x=>(S.gram||{})[x.id]!=null).length : 0;
-    const cNext = exam==="ielts" ? CUES.find(x=>!(S.cue||{})[x.id]) : null, cDone = exam==="ielts" ? CUES.filter(x=>(S.cue||{})[x.id]).length : 0;
-    if(cNext && Math.floor(sets/6)>cDone) return {label:"Speaking Part 2: "+cNext.topic, why:"ฝึกพูดเรื่องเดียวต่อเนื่อง 2 นาที ฟังตัวอย่างแล้วลองพูดเอง", parts, go:()=>navigateTo("cue",{id:cNext.id})};
-    if(wNext && Math.floor(sets/4)>wDone) return {label:"Writing/Speaking: "+wNext.title, why:"ฝึกภาษาที่ใช้ได้คะแนนในการเขียนและการพูด บทสั้น 6 ข้อ", parts, go:()=>navigateTo("grammar",{id:wNext.id, set:"w"})};
-    if(st.cLeft && (!st.wLeft || csets*3<sets)) return {label:`เรียนวลีที่ใช้คู่กัน ชุดถัดไป`, why:"เป้านี้ต้องใช้วลีที่มักมาด้วยกัน ช่วยให้เขียนและพูดเป็นธรรมชาติ", parts, go:()=>navigateTo("trackLearn",{kind:"c"})};
-    if(st.wLeft) return {label:`เรียนคำศัพท์ชุดถัดไป (${Math.min(TRACK_BATCH,st.wLeft)} คำ)`, why:due?`มีคำรอทบทวน ${due} คำ ยังไม่ถึง 10 คำ เรียนคำใหม่ต่อได้`:"เรียนคำใหม่ตามลำดับจากง่ายไปยาก", parts, go:()=>navigateTo("trackLearn",{kind:"w"})};
-    if(next) return {label:(next.dlg?"ฟัง: ":"อ่าน: ")+next.title, why:"เรียนคำครบแล้ว ฝึกอ่านและฟังต่อ", parts, go:()=>navigateTo("ieltsPassage",{id:next.id})};
-    return {label:"ทบทวนคำ", why:"เรียนครบทุกส่วนของเป้านี้แล้ว ทบทวนต่อจนจำได้หมด", parts, go:()=>navigateTo("reviewHub",{})};
+    const sk=goalSkills(t, st), due=reviewDue(null).length;
+    const parts=sk.map(x=>`${x.name} ${x.pct}%: ${x.detail}`);
+    if(due>=10) return {label:`ทบทวนคำที่ถึงรอบ ${Math.min(due,20)} คำ`, why:`มีคำถึงรอบทบทวน ${due} คำ ทบทวนก่อนจะจำได้นานกว่าเรียนคำใหม่อย่างเดียว`, parts, sk, go:()=>{ navStack=[{id:"home",params:{}},{id:"reviewHub",params:{}}]; renderCurrentScreen(); focusTitle(); }};
+    const vo0=sk.find(x=>x.k==="vocab"), vp=vo0.pct;
+    // หมวดที่ตามหลังคำศัพท์ (รวมวลีที่ใช้คู่กัน) เรียงจากน้อยไปมาก
+    const skills=sk.filter(x=>x.k!=="vocab"&&x.left).sort((a,b)=>a.pct-b.pct);
+    if(skills.length && skills[0].pct < vp-10){ const x=skills[0]; return {label:x.label, why:`${x.name}ทำไปแล้ว ${x.pct}% ตามหลังคำศัพท์ (${vp}%) ทำหมวดนี้ให้ทันกัน จะได้ใช้คำที่เรียนในงานจริงและพร้อมสอบทุกทักษะ`, parts, sk, go:x.go}; }
+    const col=sk.find(x=>x.k==="col"), vo=sk.find(x=>x.k==="vocab");
+    if(col && col.left && (!vo.left || col.pct+5 < vo.pct)) return {label:col.label, why:"เป้านี้ต้องใช้วลีที่มักมาด้วยกัน ช่วยให้เขียนและพูดเป็นธรรมชาติ", parts, sk, go:col.go};
+    if(vo.left) return {label:vo.label, why:due?`มีคำรอทบทวน ${due} คำ ยังไม่ถึง 10 คำ เรียนคำใหม่ต่อได้`:"เรียนคำใหม่ตามลำดับจากง่ายไปยาก", parts, sk, go:vo.go};
+    if(col && col.left) return {label:col.label, why:"เรียนคำศัพท์ครบแล้ว ต่อด้วยวลีที่ใช้คู่กัน", parts, sk, go:col.go};
+    if(skills.length){ const x=skills[0]; return {label:x.label, why:`เรียนคำครบแล้ว ทำ${x.name}ต่อ`, parts, sk, go:x.go}; }
+    return {label:"ทบทวนคำ", why:"ทำครบทุกหมวดของเป้านี้แล้ว ทบทวนต่อจนจำได้หมด", parts, sk, go:()=>navigateTo("reviewHub",{})};
+  }
+  function goalCardHTML(t, plan){
+    const sk=plan.sk, ov=goalOverall(sk), exam=goalExam(t.id);
+    const low=sk.filter(x=>x.left).sort((a,b)=>a.pct-b.pct)[0];
+    return `<section class="card" aria-labelledby="trGoalH"><h3 id="trGoalH" style="margin-top:0;">ความพร้อมตามเป้า ${ov}%</h3>
+      <div class="hero-bar" aria-hidden="true" style="margin:4px 0 10px;"><div class="hero-bar-in" style="width:${ov}%"></div></div>
+      <ul style="list-style:none;margin:0;padding:0;">${sk.map((x,i)=>`<li style="margin-bottom:8px;"><button type="button" class="btn ghost" data-gs="${i}" style="width:100%;text-align:left;display:block;"><b>${esc(x.name)} ${x.pct}%</b>${low&&low===x&&sk.length>1&&ov>0&&x.pct<ov?" (ตามหลังที่สุด)":""}<br><span class="muted-p" style="font-weight:400;">${esc(x.detail)}</span></button>
+        <div class="hero-bar" aria-hidden="true" style="margin:4px 0 0;height:6px;"><div class="hero-bar-in" style="width:${x.pct}%"></div></div></li>`).join("")}</ul>
+      <details><summary>ต้องทำครบทุกหมวดไหม</summary>
+        <p style="margin:8px 0 0;">ไม่ต้องให้ครบ 100% ทุกหมวดก็ได้ ตัวเลขนี้เป็นปริมาณที่แนะนำสำหรับเป้า ${esc(TRACKS[t.id].name)}</p>
+        <p style="margin:6px 0 0;">${exam==="ielts"?"ความพร้อมรวมคิดจากคำศัพท์และวลี 40% ส่วนการอ่าน การฟัง การเขียน และการพูด อย่างละ 15% เพราะ IELTS ให้คะแนน 4 ทักษะเท่ากัน":exam==="toeic"?"ความพร้อมรวมคิดจากคำศัพท์ 40% การอ่าน 30% และการฟัง 30% ตามข้อสอบ TOEIC แบบฟังและอ่าน":"เป้านี้เน้นคำศัพท์เป็นหลัก ฝึกฟัง พูด และอ่านได้ที่เมนูฝึกฟัง พูด และอ่าน แบบเรียนเสริม"}</p>
+        <p style="margin:6px 0 0;">ไม่ต้องคิดเองว่าจะทำหมวดไหน กดปุ่มขั้นต่อไปที่แนะนำ แอปจะชวนทำหมวดที่ตามหลังคำศัพท์เกิน 10% ให้เอง ทุกหมวดจะค่อยๆ ไปพร้อมกัน</p>
+        ${exam?`<p style="margin:6px 0 0;">นับเฉพาะเนื้อหาระดับเป้าของคุณ บทที่ยากกว่าเป้าและข้อสอบอื่นเป็นเรียนเสริม ทำได้แต่ไม่นับ ฝึกฟังและฝึกพูดนับรอบที่ได้ 7 จาก 10 ขึ้นไป</p>`:""}
+      </details></section>`;
   }
   function renderTrackHub(){
     const body=el("trackBody"); if(!body) return;
@@ -8635,8 +8736,8 @@ renderCurrentScreen();
       const plan=trackPlan(t, st);
       html+=`<section class="card" aria-labelledby="trNextH"><h3 id="trNextH" style="margin-top:0;">ขั้นต่อไปที่แนะนำ</h3>
         <p style="margin:0 0 8px;">${esc(plan.why)}</p><div class="btn-col"><button class="btn" id="trNext">${esc(plan.label)}</button></div>
-        <details style="margin-top:8px;"><summary>แผนของเป้านี้ทั้งหมด</summary><ul style="margin:8px 0 0;padding-left:20px;">${plan.parts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-        <p class="muted-p" style="margin:6px 0 0;">แอปสลับให้เอง: ทบทวนคำที่ถึงรอบก่อน เรียนคำใหม่ แทรกวลีที่ใช้คู่กัน และทุก 3 ชุดจะชวนอ่านหรือฟังบทระดับเดียวกับเป้า เพื่อเจอคำที่เรียนในเรื่องจริง</p></details></section>`;
+</section>`;
+      html+=goalCardHTML(t, plan);
       html+=`<section class="card" aria-labelledby="trCurH"><h3 id="trCurH" style="margin-top:0;">เป้าปัจจุบัน: ${esc(def.name)}</h3>
         <p>คำศัพท์: เรียนแล้ว ${st.wLearned.toLocaleString()} จาก ${st.wTotal.toLocaleString()} คำ${st.col?`<br>วลีที่ใช้คู่กัน: เรียนแล้ว ${st.colDone.toLocaleString()} จาก ${st.col.toLocaleString()} วลี`:""}<br>จำได้แล้ว ${st.mastered.toLocaleString()} รายการ</p>${trackBar(st)}
         <p class="muted-p">${st.left?`เหลืออีก ${st.left.toLocaleString()} รายการ ถ้าเรียนวันละ ${goal()} รายการ จะครบใน${durText(st.days)}`:"เรียนครบทุกคำในเป้านี้แล้ว ทบทวนต่อไปให้จำได้ครบ"}</p>
@@ -8664,7 +8765,7 @@ renderCurrentScreen();
     wireReading(body);
     body.querySelectorAll("[data-trg]").forEach(b=>b.onclick=()=>navigateTo("trackGroup",{g:b.dataset.trg}));
     if(el("trGo")) el("trGo").onclick=()=>navigateTo("trackLearn",{kind:"w"});
-    if(el("trNext")){ const plan=trackPlan(S.track, trackStats(S.track.id)); el("trNext").onclick=plan.go; }
+    if(el("trNext")){ const plan=trackPlan(S.track, trackStats(S.track.id)); el("trNext").onclick=plan.go; body.querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>{ const x=plan.sk[+b.dataset.gs]; if(x) x.go(); }); }
     if(el("trGoC")) el("trGoC").onclick=()=>navigateTo("trackLearn",{kind:"c"});
     if(el("trIelts")) el("trIelts").onclick=()=>navigateTo("ieltsList",{exam:/^toeic/.test(t.id)?"toeic":"ielts"});
     if(el("trCheck")) el("trCheck").onclick=()=>navigateTo("trackCheck",{});
@@ -8804,12 +8905,14 @@ renderCurrentScreen();
     const T=el("ieltsListTitle"); if(T) T.textContent = exam==="toeic" ? "บทอ่านแนวข้อสอบ TOEIC" : "บทอ่านแนวข้อสอบ IELTS";
     const done=S.ieltsRead||{}, list=exam==="toeic"?TOEIC_READ:IELTS_READ;
     const bands=[...new Set(list.map(r=>r.band))];
-    const cur=S.track&&TRACKS[S.track.id]; const curBand=cur&&exam==="ielts"&&/^ielts/.test(S.track.id)?({ielts6:"6",ielts65:"6.5",ielts7:"7",ielts8:"8"})[S.track.id]:null;
+    const cur=S.track&&TRACKS[S.track.id], tExam=cur?(/^ielts/.test(S.track.id)?"ielts":/^toeic/.test(S.track.id)?"toeic":null):null;
+    const tBands=(tExam===exam && typeof TR_BANDS!=="undefined")?(TR_BANDS[S.track.id]||[]):[];
+    const bandTag=bd=> !tExam ? "" : tExam!==exam ? " (เรียนเสริม นอกเป้า)" : tBands.indexOf(bd)>=0 ? " (ระดับเป้าของคุณ นับในความพร้อม)" : " (เกินเป้า เรียนเสริม)";
     body.innerHTML=`<p>${exam==="toeic"?"บทอ่านแบบ TOEIC Part 7 เช่น อีเมล ประกาศ บทความ อ่านแล้วตอบคำถามแบบเลือกตอบ":"บทความแนว IELTS Reading อ่านแล้วตอบคำถาม True, False, Not Given และแบบเลือกตอบ"} แต่ละย่อหน้ากดฟังและดูคำแปลได้</p>
-      <div class="btn-row" style="margin-bottom:8px;"><button class="btn ghost small" type="button" id="ilSwitch">${exam==="toeic"?"ไปบทอ่าน IELTS":"ไปบทอ่าน TOEIC"}</button></div>`+
-      bands.map(bd=>`<h3 class="hub-h">${exam==="toeic"?"TOEIC ประมาณ "+bd+" คะแนน":"IELTS ระดับ "+bd}${bd===curBand?" (ตรงกับเป้าของคุณ)":""}</h3><div class="tile-grid">`+
+      <div class="btn-row" style="margin-bottom:8px;"><button class="btn ghost small" type="button" id="ilSwitch">${exam==="toeic"?"ไปบทอ่าน IELTS":"ไปบทอ่าน TOEIC"}${tExam&&tExam===exam?" (เรียนเสริม)":""}</button></div>`+
+      bands.map(bd=>`<h3 class="hub-h">${exam==="toeic"?"TOEIC ประมาณ "+bd+" คะแนน":"IELTS ระดับ "+bd}${bandTag(bd)}</h3><div class="tile-grid">`+
         list.filter(r=>r.band===bd).map(r=>{ const d=done[r.id];
-          return `<button class="tile-btn c-learn" type="button" data-ir="${r.id}"><span class="tile-text"><span class="tile-title" lang="en">${esc(r.title)}</span><span class="tile-sub">${r.kind?esc(r.kind)+" · ":""}${r.qs.length} ข้อ${d?` · ทำแล้ว ได้ ${d.score}/${r.qs.length}`:""}</span></span></button>`; }).join("")+`</div>`).join("");
+          return `<button class="tile-btn c-learn" type="button" data-ir="${r.id}"><span class="tile-text"><span class="tile-title" lang="en">${esc(r.title)}</span><span class="tile-sub">${r.kind?esc(r.kind)+" · ":""}${r.qs.length} ข้อ${d?` · ทำแล้ว ดีที่สุด ${d.score}/${r.qs.length}`:""}</span></span></button>`; }).join("")+`</div>`).join("");
     body.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>navigateTo("ieltsPassage",{id:b.dataset.ir}));
     el("ilSwitch").onclick=()=>{ const top=navStack[navStack.length-1]; top.params=Object.assign({},top.params,{exam: exam==="toeic"?"ielts":"toeic"}); renderCurrentScreen(); focusTitle(); };
   }
@@ -8823,10 +8926,11 @@ renderCurrentScreen();
       (r.dlg ? `<p>ฟังให้จบก่อน แล้วตอบคำถามด้านล่าง ฟังซ้ำได้ ถ้าฟังไม่ทันค่อยเปิดดูบทพูด</p>
         <div class="btn-row"><button class="btn" type="button" id="dlgPlay">ฟังทั้งบท</button><button class="btn secondary" type="button" id="dlgStop">หยุด</button></div>
         <details style="margin-top:10px;"><summary>ดูบทพูดและคำแปล</summary>${r.dlg.map((d,i)=>`<p><b>${d[0]==="A"?"คนที่ 1":"คนที่ 2"}:</b> <span lang="en">${esc(d[1])}</span> ${speakBtn(d[1])}<br>${esc(d[2])}</p>`).join("")}</details>` : "")+
+      (r.paras?`<p class="muted-p">ลองอ่านแล้วตอบเองก่อน ติดตรงไหนค่อยเปิดคำแปลย่อหน้านั้น ทำใหม่ได้เสมอ แอปเก็บคะแนนที่ดีที่สุดไว้</p>`:"")+
       (r.paras||[]).map((pp,i)=>`<div style="margin-bottom:14px;"><p lang="en"><b>ย่อหน้า ${i+1}</b> ${esc(pp[0])}</p>${speakBtn(pp[0])}
         <button class="btn ghost small" type="button" data-pth="${i}" aria-expanded="false">ดูคำแปลย่อหน้า ${i+1}</button><p id="ipTh${i}" hidden>${esc(pp[1])}</p></div>`).join("")+`</section>
       <h3 class="hub-h">คำถาม${r.qs.some(q=>!q.ch)?" (ข้อความต่อไปนี้ True, False หรือ Not Given)":""}</h3>`+
-      r.qs.map((q,i)=>`<section class="card" id="iq${i}"><p><b>ข้อ ${i+1}</b> <span lang="en">${esc(q.q)}</span>${speakBtn(q.q)}</p>
+      r.qs.map((q,i)=>`<section class="card" id="iq${i}"><p id="iqh${i}" tabindex="-1"><b>ข้อ ${i+1}</b> <span lang="en">${esc(q.q)}</span>${speakBtn(q.q)}</p>
         <div class="btn-col">${q.ch ? ORD[i].map((k,pos)=>`<button class="btn secondary" type="button" data-q="${i}" data-a="${k}" lang="en">${"ABCD"[pos]}. ${esc(q.ch[k])}</button>`).join("") : ["T","F","NG"].map(a=>`<button class="btn secondary" type="button" data-q="${i}" data-a="${a}">${TFNG[a]}</button>`).join("")}</div><p id="iqf${i}" role="status"></p></section>`).join("")+
       `<div class="card" id="ipSum" hidden></div><div class="btn-col"><button class="btn ghost" id="ipBack" type="button">กลับรายการบทความ</button></div>`;
     if(r.dlg){
@@ -8840,14 +8944,18 @@ renderCurrentScreen();
       body.querySelectorAll(`[data-q="${i}"]`).forEach(x=>{ x.disabled=true; if(x.dataset.a===key) x.classList.add("correct"); });
       const f=el("iqf"+i); f.textContent=(ok?"ถูกต้อง ":"ยังไม่ถูก คำตอบคือ "+label+" ")+q.why;
       try{ if(soundOn()) playSfx(ok?"ok":"bad"); }catch(e){}
-      announce(f.textContent);
+      announce(ok && Object.keys(ans).length<r.qs.length ? "ถูกต้อง" : f.textContent);
       const n=Object.keys(ans).length;
       if(n===r.qs.length){
         const sc=r.qs.filter((qq,k)=>ans[k]===String(qq.a)).length;
-        S.ieltsRead=S.ieltsRead||{}; S.ieltsRead[r.id]={score:sc, date:todayStr()}; saveStory(); activity();
-        const sm=el("ipSum"); sm.hidden=false; sm.innerHTML=`<h3 tabindex="-1" id="ipSumH">ได้ ${sc} จาก ${r.qs.length} ข้อ</h3><p>${sc===r.qs.length?"ยอดเยี่ยม เข้าใจบทความครบทุกประเด็น":(r.dlg?"ลองฟังอีกครั้ง หรือเปิดดูบทพูดตรงที่ตอบผิด":"ลองอ่านย่อหน้าที่ตอบผิดอีกครั้ง สังเกตว่าบทความพูดถึงเรื่องนั้นตรงๆ หรือไม่ได้พูดเลย")}</p>`;
+        S.ieltsRead=S.ieltsRead||{}; const prevR=S.ieltsRead[r.id]; S.ieltsRead[r.id]={score:Math.max(sc, prevR&&prevR.score||0), last:sc, date:todayStr()}; saveStory(); activity();
+        const sm=el("ipSum"); sm.hidden=false;
+        const same=(r.exam==="toeic"?TOEIC_READ:IELTS_READ), dn=S.ieltsRead||{}, nr=same.slice(same.indexOf(r)+1).find(x=>!dn[x.id] && x.band===r.band) || same.find(x=>!dn[x.id] && x.band===r.band);
+        sm.innerHTML=`<h3 tabindex="-1" id="ipSumH">ได้ ${sc} จาก ${r.qs.length} ข้อ</h3><p>${sc===r.qs.length?"ยอดเยี่ยม เข้าใจบทความครบทุกประเด็น":(r.dlg?"ลองฟังอีกครั้ง หรือเปิดดูบทพูดตรงที่ตอบผิด":"ลองอ่านย่อหน้าที่ตอบผิดอีกครั้ง สังเกตว่าบทความพูดถึงเรื่องนั้นตรงๆ หรือไม่ได้พูดเลย")}</p>
+          <div class="btn-col">${goalNextHTML()}${nr?`<button class="btn secondary" type="button" id="ipNextR">${nr.dlg?"บทฟัง":"บทอ่าน"}ถัดไป: <span lang="en">${esc(nr.title)}</span></button>`:""}</div>`;
+        if(el("ipNextR")) el("ipNextR").onclick=()=>{ try{ speechSynthesis.cancel(); }catch(e){} navStack[navStack.length-1].params={id:nr.id}; renderCurrentScreen(); focusTitle(); };
         setTimeout(()=>{ const h=el("ipSumH"); if(h) h.focus(); },700);
-      } else { const nx=el("iq"+(i+1)); if(nx){ setTimeout(()=>{ const bb=nx.querySelector("button"); if(bb){ bb.scrollIntoView({block:"center"}); } },400); } }
+      } else { const nx=el("iq"+(i+1)); if(nx){ setTimeout(()=>{ const bb=nx.querySelector("button"); if(bb){ bb.scrollIntoView({block:"center"}); } if(ok){ const h=el("iqh"+(i+1)); if(h && ans[i+1]===undefined) h.focus({preventScroll:true}); } }, ok?1300:400); } }
     });
     el("ipBack").onclick=()=>{ try{ speechSynthesis.cancel(); }catch(e){} navStack.pop(); renderCurrentScreen(); focusTitle(); };
   }
@@ -8887,20 +8995,44 @@ renderCurrentScreen();
     return __fams;
   }
   const ttsOK = ()=> ("speechSynthesis" in window);
+  /* 23 ธ.ค. 2026: จบรอบแล้วให้ปุ่มแรกพาไปขั้นต่อไปตามเป้าเลย ไม่ต้องย้อนไปหาเอง */
+  function goalNextHTML(skipLearn){
+    if(!S.track || !TRACKS[S.track.id]) return "";
+    let pl; try{ pl=trackPlan(S.track, trackStats(S.track.id)); }catch(e){ return ""; }
+    if(skipLearn && /^เรียน(คำศัพท์|วลี)/.test(pl.label)) return "";
+    return `<button class="btn" type="button" data-goalnext>ขั้นต่อไปตามเป้า: ${esc(pl.label)}</button>`;
+  }
+  document.addEventListener("click", e=>{
+    const b=e.target.closest && e.target.closest("[data-goalnext]"); if(!b) return;
+    try{ speechSynthesis.cancel(); }catch(x){}
+    const pl=trackPlan(S.track, trackStats(S.track.id));
+    navStack=[{id:"home",params:{}},{id:"track",params:{}}];
+    pl.go(); if(currentScreen().id==="track"){ renderCurrentScreen(); focusTitle(); }
+  });
   function renderSkills(){
     const body=el("skillsBody"); if(!body) return;
-    const L=S.listen||{};
-    body.innerHTML=`<div class="tile-grid">
-      <button class="tile-btn c-learn" type="button" id="skListen"><span class="tile-text"><span class="tile-title">ฝึกฟังประโยค</span><span class="tile-sub">ฟังแล้วเลือกความหมาย หรือฟังแล้วพิมพ์ตาม${L.plays?` · เล่นแล้ว ${L.plays} รอบ`:""}</span></span></button>
-      <button class="tile-btn c-learn" type="button" id="skSpeak"><span class="tile-text"><span class="tile-title">ฝึกพูด</span><span class="tile-sub">พูดคำหรือประโยคใส่ไมค์ แอปบอกว่าออกเสียงชัดไหม</span></span></button>
-      <button class="tile-btn c-learn" type="button" id="skIelts"><span class="tile-text"><span class="tile-title">บทอ่านและบทฟัง IELTS</span><span class="tile-sub">บทอ่าน ${IELTS_READ.filter(x=>!x.dlg).length} บท บทฟัง ${IELTS_READ.filter(x=>x.dlg).length} บท ระดับ 6 ถึง 8</span></span></button>
-      <button class="tile-btn c-learn" type="button" id="skToeic"><span class="tile-text"><span class="tile-title">บทอ่านและบทฟัง TOEIC</span><span class="tile-sub">บทอ่าน ${TOEIC_READ.filter(x=>!x.dlg).length} บท บทฟัง ${TOEIC_READ.filter(x=>x.dlg).length} บท อีเมล ประกาศ บทสนทนา</span></span></button>
-      <button class="tile-btn c-learn" type="button" id="skGame"><span class="tile-text"><span class="tile-title">เกมคำศัพท์มือใหม่</span><span class="tile-sub">คำพื้นฐาน 400 คำแรก เลเวล 1 ถึง 5 แบบเกม</span></span></button>
-      <button class="tile-btn c-learn" type="button" id="skGram"><span class="tile-text"><span class="tile-title">ไวยากรณ์ง่ายๆ</span><span class="tile-sub">${GRAMMAR.length} บทสั้น เช่น am is are, a กับ an สำหรับมือใหม่</span></span></button>
-      <button class="tile-btn c-learn" type="button" id="skCue"><span class="tile-text"><span class="tile-title">IELTS Speaking Part 2</span><span class="tile-sub">${CUES.length} การ์ดหัวข้อ ฟังคำตอบตัวอย่าง พูดตาม และพูดเองจับเวลา</span></span></button>
-      <button class="tile-btn c-learn" type="button" id="skWrite"><span class="tile-text"><span class="tile-title">IELTS Writing และ Speaking</span><span class="tile-sub">${WRITING.length} บท คำเชื่อม บรรยายกราฟ แสดงความเห็น ภาษาทางการ</span></span></button>
-      <button class="tile-btn c-learn" type="button" id="skFam"><span class="tile-text"><span class="tile-title">ตระกูลคำ</span><span class="tile-sub">เช่น decide, decision, decisive ${families().length} ตระกูล ช่วยการเขียนและการพูด</span></span></button>
-    </div>`;
+    const L=S.listen||{}, t=S.track, def=t&&TRACKS[t.id], exam=def?(/^ielts/.test(t.id)?"ielts":/^toeic/.test(t.id)?"toeic":null):null;
+    const tile=(id,title,sub)=>`<button class="tile-btn c-learn" type="button" id="${id}"><span class="tile-text"><span class="tile-title">${title}</span><span class="tile-sub">${sub}</span></span></button>`;
+    const T={
+      skListen:tile("skListen","ฝึกฟังประโยค",`ฟังแล้วเลือกความหมาย หรือฟังแล้วพิมพ์ตาม${L.plays?` · เล่นแล้ว ${L.plays} รอบ`:""}`),
+      skSpeak:tile("skSpeak","ฝึกพูด","พูดคำหรือประโยคใส่ไมค์ แอปบอกว่าออกเสียงชัดไหม"),
+      skIelts:tile("skIelts","บทอ่านและบทฟัง IELTS",`บทอ่าน ${IELTS_READ.filter(x=>!x.dlg).length} บท บทฟัง ${IELTS_READ.filter(x=>x.dlg).length} บท ระดับ 6 ถึง 8`),
+      skToeic:tile("skToeic","บทอ่านและบทฟัง TOEIC",`บทอ่าน ${TOEIC_READ.filter(x=>!x.dlg).length} บท บทฟัง ${TOEIC_READ.filter(x=>x.dlg).length} บท อีเมล ประกาศ บทสนทนา`),
+      skCue:tile("skCue","IELTS Speaking Part 2",`${CUES.length} การ์ดหัวข้อ ฟังคำตอบตัวอย่าง พูดตาม และพูดเองจับเวลา`),
+      skWrite:tile("skWrite","IELTS Writing และ Speaking",`${WRITING.length} บท คำเชื่อม บรรยายกราฟ แสดงความเห็น ภาษาทางการ`),
+      skFam:tile("skFam","ตระกูลคำ",`เช่น decide, decision, decisive ${families().length} ตระกูล ช่วยการเขียนและการพูด`),
+      skGram:tile("skGram","ไวยากรณ์ง่ายๆ",`${GRAMMAR.length} บทสั้น เช่น am is are, a กับ an สำหรับมือใหม่`),
+      skGame:tile("skGame","เกมคำศัพท์มือใหม่","คำพื้นฐาน 400 คำแรก เลเวล 1 ถึง 5 แบบเกม")
+    };
+    const MAIN = exam==="ielts" ? ["skListen","skSpeak","skIelts","skCue","skWrite","skFam"]
+      : exam==="toeic" ? ["skListen","skToeic","skFam"]
+      : ["skListen","skSpeak","skIelts","skToeic","skGame","skGram","skCue","skWrite","skFam"];
+    const EXTRA = Object.keys(T).filter(k=>MAIN.indexOf(k)<0);
+    let top="";
+    if(exam){ let ov=null; try{ const g=window.__goalSkills&&window.__goalSkills(); if(g) ov=g.overall; }catch(e){}
+      top=`<p class="muted-p">แสดงแบบฝึกของเป้า ${esc(def.name)} ก่อน${ov!=null?` · ความพร้อมตอนนี้ ${ov}%`:""}</p>`; }
+    body.innerHTML=top+`<div class="tile-grid">${MAIN.map(k=>T[k]).join("")}</div>`+
+      (EXTRA.length?`<details class="card" style="margin-top:12px;"><summary><b>เรียนเสริม (ไม่นับในเป้า${exam==="ielts"?" IELTS":" TOEIC"})</b></summary><p class="muted-p" style="margin:8px 0;">ทำได้ตามสบาย ไม่นับในความพร้อมตามเป้า</p><div class="tile-grid">${EXTRA.map(k=>T[k]).join("")}</div></details>`:"");
     el("skListen").onclick=()=>navigateTo("listen",{});
     el("skIelts").onclick=()=>navigateTo("ieltsList",{exam:"ielts"});
     el("skToeic").onclick=()=>navigateTo("ieltsList",{exam:"toeic"});
@@ -8953,7 +9085,7 @@ renderCurrentScreen();
       <div class="card quiz-card" style="text-align:center;">
         <h3 id="lsHead" tabindex="-1" style="margin:0 0 10px;">ข้อ ${LS.i+1}: ${LS.mode==="mean"?"ฟังแล้วเลือกความหมาย":"ฟังแล้วพิมพ์ประโยคที่ได้ยิน"}</h3>
         <div class="btn-row" style="justify-content:center;">
-          <button type="button" class="btn" id="lsPlay">ฟัง</button><button type="button" class="btn secondary" id="lsSlow">ฟังช้า</button>
+          <button type="button" class="btn" id="lsPlay" aria-label="ข้อ ${LS.i+1} จาก ${LS.qs.length} ฟังประโยค">ฟัง</button><button type="button" class="btn secondary" id="lsSlow">ฟังช้า</button>
         </div>
       </div>
       ${LS.mode==="mean"
@@ -8964,10 +9096,12 @@ renderCurrentScreen();
       <div class="btn-col"><button type="button" class="btn" id="lsNext" hidden>${LS.i+1<LS.qs.length?"ข้อต่อไป":"ดูผล"}</button></div>`;
     const play=()=>{ try{ TTS.speak(q.en); }catch(e){ slowSpeak(q.en); } };
     el("lsPlay").onclick=play; el("lsSlow").onclick=()=>slowSpeak(q.en);
-    setTimeout(()=>{ if(LS && LS.qs[LS.i]===q) play(); }, 900);
+    if(autoPlayOn()) setTimeout(()=>{ if(LS && LS.qs[LS.i]===q) play(); }, 900);
     const fb=(ok, html)=>{ LS.lock=true; if(ok) LS.ok++; try{ if(soundOn()) playSfx(ok?"ok":"bad"); }catch(e){}
       const f=el("lsFb"); f.innerHTML=html; f.hidden=false; el("lsNext").hidden=false;
-      setTimeout(()=>{ if(document.body.contains(f)) f.focus(); }, 300); };
+      // ตอบถูก: บอกสั้นๆ แล้วไปปุ่มฟังของข้อถัดไปเอง / ตอบผิด: หยุดให้อ่านเฉลยก่อน
+      if(ok){ announce("ถูก"); const cur=LS; setTimeout(()=>{ if(LS===cur && LS.qs[LS.i]===q) el("lsNext").click(); }, 1300); }
+      else setTimeout(()=>{ if(document.body.contains(f)) f.focus(); }, 300); };
     if(LS.mode==="mean"){
       body.querySelectorAll(".q-choice").forEach(b=>b.onclick=()=>{ if(LS.lock) return; const k=+b.dataset.k, ok=q.ch[k]===q.th;
         body.querySelectorAll(".q-choice").forEach((x,j)=>{ x.disabled=true; if(q.ch[j]===q.th) x.classList.add("right"); else if(j===k) x.classList.add("wrong"); });
@@ -8979,16 +9113,17 @@ renderCurrentScreen();
         fb(ok, `<p style="margin:0;"><span class="${ok?"fb-ok":"fb-bad"}">${ok?"ถูก":"ยังไม่ครบ"}</span> ถูก ${m} จาก ${a.length} คำ</p><p style="margin:6px 0 0;">ประโยคที่ถูก: <span lang="en">${esc(q.en)}</span> ${speakBtn(q.en)}</p><p style="margin:6px 0 0;">แปลว่า ${esc(q.th)}</p>`); };
       el("lsCheck").onclick=go;
     }
-    el("lsNext").onclick=()=>{ LS.i++; if(LS.i>=LS.qs.length) finishListen(); else { renderListenQ(); setTimeout(()=>{ const h=el("lsHead"); if(h) h.focus(); },60); } };
-    setTimeout(()=>{ const h=el("lsHead"); if(h) h.focus(); },60);
+    el("lsNext").onclick=()=>{ LS.i++; if(LS.i>=LS.qs.length) finishListen(); else renderListenQ(); };
+    // ไปที่ปุ่มฟังเลย แตะสองครั้งก็ได้ยินประโยคโดยไม่มีเสียง TalkBack ทับ
+    setTimeout(()=>{ const h=el(autoPlayOn()?"lsHead":"lsPlay"); if(h) h.focus(); },60);
   }
   function finishListen(){
     const body=el("listenBody"), secs=Math.round((Date.now()-LS.t0)/1000);
-    S.listen=S.listen||{}; const L=S.listen; L.plays=(L.plays||0)+1;
+    S.listen=S.listen||{}; const L=S.listen; L.plays=(L.plays||0)+1; if(LS.ok>=7) L.good=(L.good||0)+1;
     const k=LS.mode==="mean"?"bestMean":"bestDict", rec=L[k]==null||LS.ok>L[k]; if(rec) L[k]=LS.ok; saveStory(); activity();
     try{ if(soundOn()) playSfx("pass"); }catch(e){}
     body.innerHTML=`<div class="card result-card" style="text-align:center;"><h3 id="lsHead" tabindex="-1" style="margin-top:0;">${rec&&L.plays>1?"สถิติใหม่ ":""}ได้ ${LS.ok} จาก ${LS.qs.length} ข้อ</h3><p style="margin:0;">ใช้เวลา ${Math.floor(secs/60)?Math.floor(secs/60)+" นาที ":""}${secs%60} วินาที</p></div>
-      <div class="btn-col"><button class="btn" type="button" id="lsAgain">เล่นอีกรอบ</button><button class="btn ghost" type="button" id="lsBack">เลือกแบบฝึกอื่น</button></div>`;
+      <div class="btn-col">${goalNextHTML()}<button class="btn${S.track?" secondary":""}" type="button" id="lsAgain">ฝึกชุดใหม่ 10 ข้อ</button><button class="btn ghost" type="button" id="lsBack">เลือกแบบฝึกอื่น</button></div>`;
     const mode=LS.mode; LS=null;
     el("lsAgain").onclick=()=>startListen(mode); el("lsBack").onclick=()=>{ renderListenStart(); focusTitle(); };
     setTimeout(()=>{ const h=el("lsHead"); if(h) h.focus(); },60);
@@ -9046,8 +9181,8 @@ renderCurrentScreen();
       const f=el("wfFb"); f.innerHTML=`<p style="margin:0;"><span class="${ok?"fb-ok":"fb-bad"}">${ok?"ถูก":"ยังไม่ถูก"}</span> คำตอบคือ <b lang="en">${esc(q.w.en)}</b> (${esc(posLabel(q.w.pos))} แปลว่า ${esc(thDisplay(q.w))}) ${speakBtn(q.w.en)}</p><p style="margin:6px 0 0;" lang="en">${esc(q.before+q.w.en+q.after)}</p>`;
       f.hidden=false; el("wfNext").hidden=false; setTimeout(()=>{ if(document.body.contains(f)) f.focus(); },300); });
     el("wfNext").onclick=()=>{ FQ.i++; if(FQ.i<FQ.qs.length){ renderFamQ(); return; }
-      const rec=S.famBest==null||FQ.ok>S.famBest; if(rec) S.famBest=FQ.ok; saveStory(); activity(); try{ if(soundOn()) playSfx("pass"); }catch(e){}
-      body.innerHTML=`<div class="card result-card" style="text-align:center;"><h3 id="wfHead" tabindex="-1" style="margin-top:0;">ได้ ${FQ.ok} จาก ${FQ.qs.length} ข้อ</h3></div><div class="btn-col"><button class="btn" type="button" id="wfAgain">ทำอีกรอบ</button><button class="btn ghost" type="button" id="wfList">ดูตระกูลคำทั้งหมด</button></div>`;
+      const rec=S.famBest==null||FQ.ok>S.famBest; if(rec) S.famBest=FQ.ok; if(FQ.ok>=7) S.famGood=(S.famGood||0)+1; saveStory(); activity(); try{ if(soundOn()) playSfx("pass"); }catch(e){}
+      body.innerHTML=`<div class="card result-card" style="text-align:center;"><h3 id="wfHead" tabindex="-1" style="margin-top:0;">ได้ ${FQ.ok} จาก ${FQ.qs.length} ข้อ</h3></div><div class="btn-col">${goalNextHTML()}<button class="btn${S.track?" secondary":""}" type="button" id="wfAgain">ฝึกชุดใหม่ 10 ข้อ</button><button class="btn ghost" type="button" id="wfList">ดูตระกูลคำทั้งหมด</button></div>`;
       el("wfAgain").onclick=startFamQuiz; el("wfList").onclick=()=>{ FQ=null; renderWordfam({}); focusTitle(); }; setTimeout(()=>{ const h=el("wfHead"); if(h) h.focus(); },60); };
     setTimeout(()=>{ const h=el("wfHead"); if(h) h.focus(); },60);
   }
@@ -9094,7 +9229,7 @@ renderCurrentScreen();
       S.gram=S.gram||{}; const prev=S.gram[g.id]; if(prev==null||GQ.ok>prev) S.gram[g.id]=GQ.ok; saveStory(); activity(); try{ if(soundOn()) playSfx("pass"); }catch(e){}
       const idx=LIST.indexOf(g), nx=LIST[idx+1], sc=GQ.ok; GQ=null;
       body.innerHTML=`<div class="card result-card" style="text-align:center;"><h3 id="grHead" tabindex="-1" style="margin-top:0;">ได้ ${sc} จาก ${g.qs.length} ข้อ</h3><p style="margin:0;">${sc===g.qs.length?"เก่งมาก ถูกทุกข้อ":sc>=4?"ดีมาก ลองอีกรอบให้ถูกทุกข้อได้":"ลองอ่านหลักอีกครั้ง แล้วฝึกใหม่"}</p></div>
-        <div class="btn-col">${nx?`<button class="btn" type="button" id="grNx">บทต่อไป: ${esc(nx.title)}</button>`:""}<button class="btn ghost" type="button" id="grAgain">ฝึกบทนี้อีกครั้ง</button><button class="btn ghost" type="button" id="grList">ดูทุกบท</button></div>`;
+        <div class="btn-col">${isW?goalNextHTML():""}${nx?`<button class="btn${isW&&S.track?" secondary":""}" type="button" id="grNx">บทต่อไป: ${esc(nx.title)}</button>`:""}<button class="btn ghost" type="button" id="grAgain">ฝึกบทนี้อีกครั้ง</button><button class="btn ghost" type="button" id="grList">ดูทุกบท</button></div>`;
       if(el("grNx")) el("grNx").onclick=()=>{ navStack[navStack.length-1].params={id:nx.id}; renderCurrentScreen(); focusTitle(); };
       el("grAgain").onclick=()=>{ renderGrammar(params); focusTitle(); };
       el("grList").onclick=()=>{ navStack[navStack.length-1].params= isW?{set:"w"}:{}; renderCurrentScreen(); focusTitle(); };
@@ -9119,13 +9254,18 @@ renderCurrentScreen();
         <button class="tile-btn c-learn" type="button" id="spWords"><span class="tile-text"><span class="tile-title">พูดคำศัพท์</span><span class="tile-sub">คำจากคลังของคุณ ครั้งละ 10 คำ${B.w!=null?` · ดีที่สุด ${B.w}/10`:""}</span></span></button>
         <button class="tile-btn c-learn" type="button" id="spSents"><span class="tile-text"><span class="tile-title">พูดประโยค</span><span class="tile-sub">ประโยคจากบทเรียนระดับของคุณ ครั้งละ 10 ประโยค${B.s!=null?` · ดีที่สุด ${B.s}/10`:""}</span></span></button>
       </div>
-      <p class="muted-p">ถ้าใช้ TalkBack ให้รอเสียงติ๊ดก่อนค่อยพูด ใส่หูฟังจะช่วยไม่ให้เสียงอ่านหน้าจอเข้าไมค์</p>`;
+      <p class="muted-p">ถ้าใช้ TalkBack ให้รอเสียงติ๊ดก่อนค่อยพูด</p>
+      <details class="card"><summary><b>แอปตรวจการออกเสียงยังไง</b></summary>
+        <p style="margin:8px 0 0;">แอปส่งเสียงคุณให้ระบบฟังเสียงของเบราว์เซอร์ (แบบเดียวกับพิมพ์ด้วยเสียง) แปลงเป็นข้อความ แล้วเทียบกับคำที่ต้องพูด ถ้าตรงตั้งแต่ 80% ขึ้นไปถือว่าผ่าน</p>
+        <p style="margin:6px 0 0;">ระบบฟังเสียงลองเดาไว้หลายแบบ แอปเลือกแบบที่ตรงที่สุดให้ คำที่ออกเสียงเหมือนกันแต่เขียนต่าง เช่น two กับ too หรือ I'm กับ I am นับว่าถูก</p>
+        <p style="margin:6px 0 0;">ข้อจำกัด: แอปบอกได้ว่าคนฟังน่าจะเข้าใจคุณไหม แต่ไม่ได้ให้คะแนนสำเนียงทีละเสียงเหมือนครู ถ้าเสียงรอบข้างดังหรือพูดเร็ว อาจขึ้นว่าไม่ตรงทั้งที่พูดถูก ลองพูดใหม่ช้าๆ ได้</p>
+      </details>`;
     el("spWords").onclick=()=>startSpeak("w"); el("spSents").onclick=()=>startSpeak("s");
   }
   function startSpeak(mode){
     let items = mode==="w" ? shuffle(speakPoolWords()).slice(0,10).map(w=>({en:w.en, th:thDisplay(w)})) : shuffle(listenPool().filter(x=>x.en.split(/\s+/).length<=10)).slice(0,10);
     if(items.length<3){ announce("ยังมีคำไม่พอ"); return; }
-    SP={mode, items, i:0, ok:0, tries:0};
+    SP={mode, items, i:0, ok:0, tries:0, miss:[]};
     renderSpeakQ();
   }
   function renderSpeakQ(){
@@ -9134,14 +9274,32 @@ renderCurrentScreen();
       <div class="card quiz-card" style="text-align:center;">
         <h3 id="spHead" tabindex="-1" style="margin:0 0 6px;">ข้อ ${SP.i+1}: พูดว่า <span lang="en">${esc(q.en)}</span></h3>
         <p class="muted-p" style="margin:0 0 10px;">แปลว่า ${esc(q.th)}</p>
-        <div class="btn-row" style="justify-content:center;">${speakBtn(q.en,"ฟังตัวอย่าง")}<button type="button" class="btn" id="spMic">กดแล้วพูด</button></div>
+        <div class="btn-row" style="justify-content:center;">${speakBtn(q.en,`ข้อ ${SP.i+1} จาก ${SP.items.length} พูดว่า ${q.en} ฟังตัวอย่าง`).replace('class="speak-btn"','id="spEx" class="speak-btn"')}<button type="button" class="btn secondary" id="spSlow">ฟังช้า</button><button type="button" class="btn" id="spMic">กดแล้วพูด</button></div>
       </div>
       <div id="spFb" class="q-feedback" tabindex="-1" role="status" hidden></div>
       <div class="btn-col"><button type="button" class="btn" id="spNext" hidden>${SP.i+1<SP.items.length?"ข้อต่อไป":"ดูผล"}</button><button type="button" class="btn ghost" id="spSkip">ข้ามข้อนี้</button></div>`;
-    el("spMic").onclick=()=>listenOnce(q);
-    const next=()=>{ try{ if(recog) recog.abort(); }catch(e){} SP.i++; SP.tries=0; SP.scored=false; if(SP.i>=SP.items.length) finishSpeak(); else { renderSpeakQ(); setTimeout(()=>{ const h=el("spHead"); if(h) h.focus(); },60); } };
+    el("spMic").onclick=()=>listenOnce(q); el("spSlow").onclick=()=>slowSpeak(q.en);
+    const next=()=>{ try{ if(recog) recog.abort(); }catch(e){} SP.i++; SP.tries=0; SP.scored=false; if(SP.i>=SP.items.length) finishSpeak(); else renderSpeakQ(); };
     el("spNext").onclick=next; el("spSkip").onclick=next;
-    setTimeout(()=>{ const h=el("spHead"); if(h) h.focus(); },60);
+    setTimeout(()=>{ const h=el("spEx")||el("spHead"); if(h) h.focus(); },60);
+  }
+  /* 23 ธ.ค. 2026: ทำให้คำที่เขียนต่างแต่ออกเสียงเหมือนกันนับว่าถูก (two/to/too, 2, I'm/I am) */
+  const SP_NUM={"0":"zero","1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten","11":"eleven","12":"twelve","20":"twenty","30":"thirty","100":"hundred"};
+  const SP_SAME=[["to","too","two"],["for","four"],["there","their","they're"],["right","write"],["by","buy","bye"],["see","sea"],["hear","here"],["know","no"],["one","won"],["new","knew"],["eight","ate"],["sun","son"],["meet","meat"],["week","weak"],["whole","hole"],["hour","our"],["its","it's"],["your","you're"],["whose","who's"],["weather","whether"],["piece","peace"],["mail","male"],["road","rode"],["flower","flour"],["ok","okay"],["mr","mister"],["mrs","missus"]];
+  const SP_KEY={}; SP_SAME.forEach(g=>g.forEach(w=>SP_KEY[w]=g[0]));
+  const SP_EXP={"i'm":"i am","you're":"you are","we're":"we are","they're":"they are","it's":"it is","that's":"that is","what's":"what is","he's":"he is","she's":"she is","don't":"do not","doesn't":"does not","didn't":"did not","can't":"can not","cannot":"can not","won't":"will not","isn't":"is not","aren't":"are not","wasn't":"was not","i'll":"i will","you'll":"you will","i've":"i have","let's":"let us","there's":"there is","i'd":"i would"};
+  function spNorm(s){
+    let t=String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g," ");
+    t=t.split(/\s+/).filter(Boolean).map(w=>SP_EXP[w]||SP_NUM[w]||w).join(" ");
+    return t.split(/\s+/).filter(Boolean).map(w=>SP_KEY[w]||w.replace(/'/g,""));
+  }
+  // หาว่าคำไหนในประโยคต้นฉบับที่แอปไม่ได้ยิน (ย้อนรอย LCS)
+  function spMissed(target, heard){
+    const m=target.length, n=heard.length, d=[]; for(let i=0;i<=m;i++){ d.push(new Array(n+1).fill(0)); }
+    for(let i=1;i<=m;i++) for(let j=1;j<=n;j++) d[i][j]= target[i-1]===heard[j-1] ? d[i-1][j-1]+1 : Math.max(d[i-1][j], d[i][j-1]);
+    const hit=new Array(m).fill(false); let i=m, j=n;
+    while(i>0 && j>0){ if(target[i-1]===heard[j-1]){ hit[i-1]=true; i--; j--; } else if(d[i-1][j]>=d[i][j-1]) i--; else j--; }
+    return {hit, n:d[m][n]};
   }
   function listenOnce(q){
     const btn=el("spMic"), fb=el("spFb");
@@ -9151,14 +9309,25 @@ renderCurrentScreen();
     btn.disabled=true; btn.textContent="กำลังฟัง...";
     let got=false;
     recog.onresult=ev=>{ got=true; const alts=[...ev.results[0]].map(r=>r.transcript);
-      const target=normWords(q.en); let best={acc:0,t:alts[0]||""};
-      alts.forEach(t=>{ const w=normWords(t), m=lcs(target,w), acc=m/Math.max(target.length,w.length||1); if(acc>best.acc) best={acc,t}; });
+      const origWords=q.en.replace(/[^A-Za-z0-9'’ -]+/g," ").split(/\s+/).filter(Boolean);
+      const target=spNorm(q.en); let best={acc:0,t:alts[0]||"",hit:target.map(()=>false)};
+      alts.forEach(t=>{ const w=spNorm(t), r=spMissed(target,w), acc=r.n/Math.max(target.length,w.length||1); if(acc>best.acc || (acc===best.acc && !best.t)) best={acc,t,hit:r.hit}; });
       const ok=best.acc>=0.8; SP.tries++;
       if(ok && !SP.scored){ SP.ok++; SP.scored=true; }
+      if(!ok && SP.tries===1){ SP.miss=SP.miss||[]; if(SP.miss.indexOf(q)<0) SP.miss.push(q); }
       try{ if(soundOn()) playSfx(ok?"ok":"bad"); }catch(e){}
-      fb.innerHTML=`<p style="margin:0;"><span class="${ok?"fb-ok":"fb-bad"}">${ok?"ถูก ชัดดี":"ยังไม่ตรง"}</span> แอปได้ยินว่า <span lang="en">${esc(best.t||"(ไม่ได้ยิน)")}</span></p>${ok?"":'<p style="margin:6px 0 0;">ฟังตัวอย่างอีกครั้ง แล้วลองพูดใหม่ช้าๆ</p>'}`;
+      // คำในต้นฉบับที่ไม่ได้ยิน (เทียบได้เมื่อจำนวนคำหลังแปลงตรงกับต้นฉบับ)
+      let missTxt="";
+      if(best.acc<1 && target.length>1 && target.length===origWords.length){
+        const miss=origWords.filter((w,k)=>!best.hit[k]);
+        if(miss.length && miss.length<origWords.length) missTxt=`<p style="margin:6px 0 0;">${ok?"ผ่านแล้ว แต่คำนี้ยังไม่ชัด":"คำที่แอปยังไม่ได้ยินชัด"}: ${miss.map(w=>`<span lang="en">${esc(w)}</span> ${speakBtn(w,"ฟังคำว่า "+w)}`).join(" ")}</p>`;
+      }
+      const pct=Math.round(best.acc*100);
+      fb.innerHTML=`<p style="margin:0;"><span class="${ok?"fb-ok":"fb-bad"}">${ok?(best.acc>=1?"ถูก ชัดดี":"ผ่าน"):"ยังไม่ตรง"}</span> แอปได้ยินว่า <span lang="en">${esc(best.t||"(ไม่ได้ยิน)")}</span>${target.length>1?` ตรง ${pct}%`:""}</p>${missTxt}${ok?"":'<p style="margin:6px 0 0;">กดฟังช้า แล้วลองพูดใหม่ช้าๆ ทีละคำให้ชัด</p>'}`;
       fb.hidden=false; el("spNext").hidden=false; if(ok) el("spSkip").hidden=true;
-      setTimeout(()=>{ if(document.body.contains(fb)) fb.focus(); },200);
+      // พูดถูกครบ: บอกสั้นๆ แล้วไปข้อต่อไปเอง (ผ่านแต่มีคำไม่ชัด หรือยังไม่ตรง: หยุดให้ฟังคำแนะนำก่อน)
+      if(ok && best.acc>=1){ announce("ถูก ชัดดี"); const cur=SP, ci=SP.i; setTimeout(()=>{ if(SP===cur && SP.i===ci && el("spNext")) el("spNext").click(); }, 1300); }
+      else setTimeout(()=>{ if(document.body.contains(fb)) fb.focus(); },200);
     };
     recog.onerror=ev=>{ fb.hidden=false; fb.innerHTML=`<p style="margin:0;">${ev.error==="not-allowed"||ev.error==="service-not-allowed"?"ยังไม่ได้อนุญาตให้ใช้ไมค์ ไปที่การตั้งค่าเว็บไซต์ของเบราว์เซอร์ แล้วอนุญาตไมโครโฟน":ev.error==="no-speech"?"ไม่ได้ยินเสียง ลองกดแล้วพูดใหม่":"ฟังเสียงไม่สำเร็จ ลองใหม่อีกครั้ง"}</p>`; setTimeout(()=>{ if(document.body.contains(fb)) fb.focus(); },200); };
     recog.onend=()=>{ if(document.body.contains(btn)){ btn.disabled=false; btn.textContent="กดแล้วพูดอีกครั้ง"; } };
@@ -9166,10 +9335,13 @@ renderCurrentScreen();
     setTimeout(()=>{ try{ if(soundOn()) playSfx("ok"); }catch(e){} setTimeout(()=>{ try{ recog.start(); }catch(e){} }, 250); }, 700);
   }
   function finishSpeak(){
-    const body=el("speakBody"), k=SP.mode; S.speakBest=S.speakBest||{}; const rec=S.speakBest[k]==null||SP.ok>S.speakBest[k]; if(rec) S.speakBest[k]=SP.ok; saveStory(); activity();
+    const body=el("speakBody"), k=SP.mode; S.speakBest=S.speakBest||{}; const rec=S.speakBest[k]==null||SP.ok>S.speakBest[k]; if(rec) S.speakBest[k]=SP.ok;
+    if(SP.items.length>=5 && SP.ok>=Math.ceil(SP.items.length*0.7)) S.speakGood=(S.speakGood||0)+1; saveStory(); activity();
+    const missed=(SP.miss||[]).slice();
     try{ if(soundOn()) playSfx("pass"); }catch(e){}
-    body.innerHTML=`<div class="card result-card" style="text-align:center;"><h3 id="spHead" tabindex="-1" style="margin-top:0;">พูดได้ชัด ${SP.ok} จาก ${SP.items.length} ข้อ</h3></div><div class="btn-col"><button class="btn" type="button" id="spAgain">ฝึกอีกรอบ</button><button class="btn ghost" type="button" id="spBack">เลือกแบบฝึกอื่น</button></div>`;
-    const mode=SP.mode, its=SP.items; SP=null; el("spAgain").onclick=()=>{ if(mode==="c"){ SP={mode, items:its, i:0, ok:0, tries:0}; renderSpeakQ(); } else startSpeak(mode); }; el("spBack").onclick=()=>{ renderSpeakStart(); focusTitle(); };
+    body.innerHTML=`<div class="card result-card" style="text-align:center;"><h3 id="spHead" tabindex="-1" style="margin-top:0;">พูดได้ชัด ${SP.ok} จาก ${SP.items.length} ข้อ</h3></div><div class="btn-col">${missed.length?`<button class="btn" type="button" id="spMiss">ฝึกเฉพาะข้อที่ยังไม่ผ่าน (${missed.length} ข้อ)</button>`:""}<button class="btn${missed.length||S.track?" secondary":""}" type="button" id="spAgain">${SP.mode==="c"||SP.mode==="wm"||SP.mode==="sm"?"ฝึกชุดเดิมอีกครั้ง":"ฝึกชุดใหม่ 10 ข้อ"}</button>${SP.mode==="c"?"":goalNextHTML()}<button class="btn ghost" type="button" id="spBack">${SP.mode==="c"?"กลับการ์ดหัวข้อ":"เลือกแบบฝึกอื่น"}</button></div>`;
+    const mode=SP.mode, its=SP.items; SP=null;
+    if(el("spMiss")) el("spMiss").onclick=()=>{ SP={mode:mode==="w"?"wm":"sm", items:missed, i:0, ok:0, tries:0, miss:[]}; renderSpeakQ(); }; el("spAgain").onclick=()=>{ if(mode==="c"||mode==="wm"||mode==="sm"){ SP={mode, items:its, i:0, ok:0, tries:0}; renderSpeakQ(); } else startSpeak(mode); }; el("spBack").onclick=()=>{ renderSpeakStart(); focusTitle(); };
     setTimeout(()=>{ const h=el("spHead"); if(h) h.focus(); },60);
   }
   /* ===================== IELTS Speaking Part 2 การ์ดหัวข้อ (22 ธ.ค. 2026) ===================== */
@@ -9215,7 +9387,8 @@ renderCurrentScreen();
       const used=c.phrases.filter(ph=>{ const k=normWords(ph.replace(/\.\.\./g,"")).slice(0,3).join(" "); return k && normWords(text).join(" ").indexOf(k)!==-1; }).length;
       S.cue=S.cue||{}; if(!S.cue[c.id] || words>S.cue[c.id]) S.cue[c.id]=words; saveStory(); activity();
       const fb = words>=180?"ยาวพอสำหรับข้อสอบจริงแล้ว":words>=110?"ดีมาก พูดได้ใกล้ความยาวที่ข้อสอบต้องการ ลองเพิ่มตัวอย่างหรือเหตุผลอีกนิด":"ยังสั้นไป ลองใช้โครง ตอบ เหตุผล ตัวอย่าง ให้ครบทุกข้อในการ์ด";
-      el("cueFreeRes").innerHTML=`<h4 id="cueFreeH" tabindex="-1" style="margin:10px 0 4px;">พูดได้ ${words} คำ ใน ${secs} วินาที</h4><p style="margin:0;">${fb} ใช้วลีจากการ์ด ${used} จาก ${c.phrases.length} วลี</p><p class="muted-p" style="margin:6px 0 0;">ข้อสอบจริงพูดราว 2 นาที ประมาณ 180 ถึง 250 คำ</p>${text?`<details style="margin-top:6px;"><summary>ดูสิ่งที่แอปได้ยิน</summary><p lang="en">${esc(text)}</p></details>`:""}`;
+      el("cueFreeRes").innerHTML=`<h4 id="cueFreeH" tabindex="-1" style="margin:10px 0 4px;">พูดได้ ${words} คำ ใน ${secs} วินาที</h4><p style="margin:0;">${fb} ใช้วลีจากการ์ด ${used} จาก ${c.phrases.length} วลี</p><p class="muted-p" style="margin:6px 0 0;">ข้อสอบจริงพูดราว 2 นาที ประมาณ 180 ถึง 250 คำ</p>${text?`<details style="margin-top:6px;"><summary>ดูสิ่งที่แอปได้ยิน</summary><p lang="en">${esc(text)}</p></details>`:""}<div class="btn-col" style="margin-top:8px;">${goalNextHTML()}${(()=>{ const nc=CUES[CUES.indexOf(c)+1]; return nc?`<button class="btn secondary" type="button" data-cuenext="${nc.id}">หัวข้อถัดไป: <span lang="en">${esc(nc.topic)}</span></button>`:""; })()}</div>`;
+      el("cueFreeRes").querySelectorAll("[data-cuenext]").forEach(b=>b.onclick=()=>{ navStack[navStack.length-1].params={id:b.dataset.cuenext}; renderCurrentScreen(); focusTitle(); });
       const sb=el("cueFreeStop"); if(sb){ sb.textContent="พูดใหม่อีกครั้ง"; sb.onclick=()=>startFreeTalk(c); }
       setTimeout(()=>{ const h=el("cueFreeH"); if(h) h.focus(); },100);
     };
@@ -9906,6 +10079,17 @@ const PLACEMENT_POOL = JSON.parse("{\"1\":[[\"girl\",[\"thanks\",\"bathroom\",\"
   function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
   const starTxt=n=>"★".repeat(n)+"☆".repeat(3-n);
   function focusEl(id){ setTimeout(()=>{ const h=el(id); if(h){ h.scrollIntoView({block:"center"}); h.focus({preventScroll:true}); } }, 60); }
+  /* 23 ธ.ค. 2026: ข้อที่ต้องฟัง ไปที่ปุ่มฟังเลย แตะสองครั้งได้ยินทันที ไม่ต้องปัดหา */
+  function focusQ(){
+    const q=P&&P.q[P.qi];
+    if(q && (q.type==="listen"||q.type==="typeWord")){
+      const b=document.querySelector("#gameBody .speak-btn");
+      if(b){ const no=`ข้อ ${Math.min(P.qi+1,P.firstN)}${q.retry?" ลองใหม่":""}`;
+        b.id="gSpk"; b.setAttribute("aria-label", q.type==="listen" ? `${no} ฟังคำแล้วเลือกคำแปล` : `${no} พิมพ์คำภาษาอังกฤษที่แปลว่า ${th1(q.w)} ฟังคำ`);
+        focusEl("gSpk"); return; }
+    }
+    focusEl("gHead");
+  }
   function body(html){ el("gameBody").innerHTML=html; }
 
   /* ---------- โหมดเริ่มต้น: เลเวล 1–5 (ราว 400 คำแรก) ยศ และสถิติ (21 ธ.ค. 2026) ---------- */
@@ -10058,7 +10242,7 @@ const PLACEMENT_POOL = JSON.parse("{\"1\":[[\"girl\",[\"thanks\",\"bathroom\",\"
     const q2 = shuffle(shuffle(P.ws).slice(0,nTh).map(w=>mk(w,"th2en",pool)).concat(shuffle(P.prev).slice(0,nPrev).map(w=>mk(w,"en2th",pool))));
     if(rankIdx(setsDone())>=5){ const i=q2.findIndex(x=>x.type==="th2en"); if(i>=0) q2[i]={w:q2[i].w, type:"typeWord"}; }
     P.q=q1.concat(q2); P.firstN=P.q.length; P.q.push({type:"match"}); P.qi=0; P.t0=Date.now();
-    renderQ(); focusEl("gHead");
+    renderQ(); focusQ();
   }
   const lblSpk=(t,l)=> speakBtn(t,l).replace('class="speak-btn"','class="speak-btn speak-all"').replace("</button>",`<span aria-hidden="true">${l}</span></button>`);
   function spellSay(q){ return q.w.en.toUpperCase().split("").map((c,i)=> i===q.miss?"blank":c).join(", "); }
@@ -10096,7 +10280,7 @@ const PLACEMENT_POOL = JSON.parse("{\"1\":[[\"girl\",[\"thanks\",\"bathroom\",\"
       <div class="btn-col"><button type="button" class="btn" id="gQNext" hidden>ข้อต่อไป</button></div>`);
     document.querySelectorAll("#gameBody .q-choice").forEach(b=> b.onclick=()=>pick(+b.dataset.j));
     el("gQNext").onclick=nextQ;
-    if(q.type==="listen" && hasTts() && typeof TTS!=="undefined") setTimeout(()=>{ if(P && P.q[P.qi]===q) TTS.speak(w.en); }, 900);
+    if(q.type==="listen" && hasTts() && autoPlayOn() && typeof TTS!=="undefined") setTimeout(()=>{ if(P && P.q[P.qi]===q) TTS.speak(w.en); }, 900);
   }
   function hit(){ P.combo++; if(P.combo>P.maxCombo) P.maxCombo=P.combo; const gain=10+Math.min(P.combo-1,5)*2; G.pts+=gain; save();
     if(soundOn()) playSfx(P.combo>0 && P.combo%5===0 ? "done" : "ok"); }
@@ -10123,7 +10307,7 @@ const PLACEMENT_POOL = JSON.parse("{\"1\":[[\"girl\",[\"thanks\",\"bathroom\",\"
     if(!P) return;
     P.qi++;
     if(P.qi>=P.q.length){ finish(); return; }
-    renderQ(); focusEl("gHead");
+    renderQ(); focusQ();
   }
   /* ---------- ฟังแล้วพิมพ์ทั้งคำ (ระดับยาก: ในชุดเมื่อได้ยศนกแก้ว และโหมดท้าทาย) ---------- */
   function renderType(q){
@@ -10149,7 +10333,7 @@ const PLACEMENT_POOL = JSON.parse("{\"1\":[[\"girl\",[\"thanks\",\"bathroom\",\"
     const go=()=>{ if(P.lock) return; const v=inp.value.trim().toLowerCase().replace(/\s+/g," "); if(!v){ announce("พิมพ์คำก่อน"); inp.focus(); return; } checkType(q, v===w.en.toLowerCase(), v); };
     el("gTGo").onclick=go; inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); go(); } });
     el("gQNext").onclick=nextQ;
-    if(hasTts() && typeof TTS!=="undefined") setTimeout(()=>{ if(P && P.q[P.qi]===q) TTS.speak(w.en); }, 900);
+    if(hasTts() && autoPlayOn() && typeof TTS!=="undefined") setTimeout(()=>{ if(P && P.q[P.qi]===q) TTS.speak(w.en); }, 900);
   }
   function checkType(q, ok, typed){
     P.lock=true; el("gTIn").disabled=true; el("gTGo").disabled=true;
@@ -10173,7 +10357,7 @@ const PLACEMENT_POOL = JSON.parse("{\"1\":[[\"girl\",[\"thanks\",\"bathroom\",\"
     const pool=learnedWords().filter(w=>/^[a-z][a-z' -]*$/i.test(w.en)); if(pool.length<3) return;
     const ws=shuffle(pool).slice(0,10);
     P={chal:true, ws, q:ws.map(w=>({w,type:"typeWord"})), qi:0, ok:0, wrong:0, mwrong:0, combo:0, maxCombo:0, firstN:ws.length, lock:false, t0:Date.now()};
-    renderQ(); focusEl("gHead");
+    renderQ(); focusQ();
   }
   function finishChallenge(){
     const secs=Math.round((Date.now()-P.t0)/1000), ok=P.ok, n=P.firstN;
@@ -10307,7 +10491,7 @@ if(navigator.storage && navigator.storage.persist){
    การตั้งค่าของเครื่อง (เสียง ขนาดตัวอักษร) ใช้ร่วมกัน */
 (function(){
   const PK="vocabProfilesV1";
-  const SHARED=new Set([PK,"vocabAppSoundOffV1","vocabFontScaleV1","vocabIosTipV1","vocabLevelMapV2","vocabLevelMapV3","vocabLevelMapV4"]);
+  const SHARED=new Set([PK,"vocabAppSoundOffV1","vocabAutoPlayV1","vocabFontScaleV1","vocabIosTipV1","vocabLevelMapV2","vocabLevelMapV3","vocabLevelMapV4"]);
   const el=id=>document.getElementById(id);
   const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   function load(){ try{ const x=JSON.parse(localStorage.getItem(PK)||"null"); if(x&&x.list&&x.list.length) return x; }catch(e){} return {cur:"p1", list:[{id:"p1",name:"ของฉัน"}], data:{}}; }
